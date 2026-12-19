@@ -1,27 +1,37 @@
 # Dedo-Duro
 
-Jogo de festa em roda, com um aparelho só: sai a carta, todos votam em quem é mais capaz daquilo, o mais votado paga.
-Versão 2 (19/12/2026), tema delegacia.
+Jogo de festa em roda, com um aparelho só: sai a carta, a roda aponta quem é mais capaz daquilo, o mais votado paga.
+Versão 3 (19/12/2026), tema delegacia. Revisão de 53 erros aplicada; cópia local, ainda sem commit nem publicação.
 Site: https://jeiksonrios.github.io/dedo-duro/ · repositório `jeiksonrios/dedo-duro`.
 
 ## Arquivos
 - `index.html`: o jogo inteiro (HTML, CSS, JS e cartas). Funciona sozinho; as letras vêm do Google Fonts.
-- `manifest.webmanifest`, `sw.js`, ícones: instalação e uso sem internet, só quando aberto por site https.
+- `manifest.webmanifest`, `sw.js`, ícones: instalação e uso sem internet, só quando aberto por site https. As letras são guardadas já na primeira visita.
 - `icone.svg` e `gerar_icones.py`: refaz os ícones a partir de `icone.svg`.
 
 ## O que tem
-- 3 a 16 pessoas; cada uma vira um suspeito desenhado (tocar na cara troca o visual).
-- 243 cartas em 4 categorias, mais cartas escritas pela roda.
-- Votação secreta (passa o aparelho, com desfazer) ou aberta (3, 2, 1).
-- Castigo: gole, prenda (32) ou só zoeira. Defesa de 15 segundos.
-- Casos especiais a cada 4 a 6 cartas: pena dobrada, acareação, delação premiada, lei da roda.
-- Partida de 15, 30, 50 cartas ou sem fim; final com cartaz de procurado e um título por pessoa.
-- Tablet deitado: carta e placar lado a lado. Progresso salvo no aparelho.
+- 3 a 16 pessoas. Tocar no rosto abre o editor: pele, cabelo, cor do cabelo, barba, óculos, detalhe, roupa, cor da roupa, nome e sorteio.
+- Votação escolhida na tela inicial e guardada para a próxima vez:
+  - **Secreto**: passa o aparelho; a vez abre sozinha em 3 s, então é um toque por pessoa. Empate vai para o desempate (todo mundo aponta, roleta ou pagam todos).
+  - **Apontando**: os rostos ficam na tela da carta; um toque em quem levou já dá o veredito. Tem "Empatou" e contagem 3, 2, 1 opcional.
+- Veredito com Corrigir, Se defender (15 s; colou, perde castigo e ponto; não colou, castigo em dobro), Trocar prenda (1 vez) e cronômetro nas prendas com tempo.
+- 255 cartas em 4 categorias, mais as escritas pela roda; 60 prendas e 20 leis. Prenda não repete até o baralho acabar.
+- Castigo: gole, prenda ou só zoeira.
+- Casos especiais a cada 4 a 6 cartas: pena dobrada, acareação, delação premiada (escolhe quem vai junto), lei da roda (botão "Quebrou!" soma 1 ponto).
+- Partida de 15, 30, 50 cartas ou sem fim; Menu por cima da partida com votação, som, regras, placar e Encerrar.
+- Final com cartaz de procurado, um título por pessoa sem repetir, e "Mandar no grupo" (imagem do cartaz).
+- Tudo salvo no aparelho, até no meio da votação. Abre o que a versão 2 salvou.
+
+## Para quem mexer no código
+- Trechos só da versão adulta ficam entre `/*18*/` e `/*fim18*/`. O `montar.js` da versão limpa (`..\Dedo-Duro-Marca`) apaga esses trechos.
+- `mede()` calcula o tamanho dos rostos, dos nomes e da letra da carta em cada tela.
+- Os pontos de cada caso passam por `soma()`, que registra no `log`; é isso que o Corrigir desfaz.
 
 ## Testado em 19/12/2026
-Navegador do PC em 375x812, 800x1280 e 1280x800: partida completa de 15, acareação, lei, votação aberta, desfazer,
-tirar pessoa no meio, botão voltar, arrastar carta. Sem internet: Edge.
-Falta: aparelho de verdade (S25 Ultra e tablet), com som e vibração.
+Edge sem janela, com cliques de verdade: partidas de 15 nos dois modos, empate, correção, recarregar e voltar no meio, tirar pessoa,
+sem fim em tela larga, dados da versão 2 e 264 telas medidas (8 tamanhos, 3, 6 e 16 pessoas com nome comprido).
+Roteiros em `..\Dedo-Duro-Marca\revisao\depois` (`node testes.js`).
+Falta: aparelho de verdade (S25 Ultra e tablet), com som, vibração, teclado aberto e o compartilhar do sistema.
 
 ## Teste no PC
 `python -m http.server 8765` nesta pasta e abrir `http://localhost:8765`. O `?sw` no endereço liga o modo sem internet.
