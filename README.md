@@ -1,12 +1,13 @@
 # Dedo-Duro
 
 Jogo de festa em roda, com um aparelho só: sai a carta, todos votam em quem é mais capaz daquilo, o mais votado paga.
-Versão 2 (19/12/2026), tema delegacia. Só local, ainda não publicado.
+Versão 2 (19/12/2026), tema delegacia.
+Site: https://jeiksonrios.github.io/dedo-duro/ · repositório `jeiksonrios/dedo-duro`.
 
 ## Arquivos
 - `index.html`: o jogo inteiro (HTML, CSS, JS e cartas). Funciona sozinho; as letras vêm do Google Fonts.
 - `manifest.webmanifest`, `sw.js`, ícones: instalação e uso sem internet, só quando aberto por site https.
-- `gerar_icones.py`: refaz os ícones.
+- `icone.svg` e `gerar_icones.py`: refaz os ícones a partir de `icone.svg`.
 
 ## O que tem
 - 3 a 16 pessoas; cada uma vira um suspeito desenhado (tocar na cara troca o visual).
