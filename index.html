@@ -1,0 +1,343 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#2a0718">
+<title>Dedo-Duro</title>
+<meta name="claude:search" content="Dedo-Duro é um jogo de cartas de festa para jogar com amigos passando um celular só. A cada carta, todo mundo vota em quem da roda é mais capaz de fazer aquilo, e o mais votado paga um gole ou uma prenda. Tem cerca de 240 cartas coloridas em categorias leve, amigo traíra, vergonha e picante, com pódio do pior amigo da noite. Visual escuro de festa, com cartas que viram e nomes em chips coloridos. Lembra jogos de votação tipo quem é mais provável.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Lilita+One&family=Nunito:wght@600;800;900&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#2a0718;--bg2:#3d0b25;--panel:#45102c;--panel2:#571638;--on:#fff4f8;--soft:#e7b6cb;--ac:#ffd400;--hot:#ff2f7a;--ink:#1a0610;--line:#14030b}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:var(--bg) radial-gradient(120% 70% at 50% -10%,#6a1640 0,var(--bg) 60%) no-repeat;background-attachment:fixed;color:var(--on);font:700 16px/1.5 Nunito,system-ui,sans-serif;overflow-x:clip;-webkit-tap-highlight-color:transparent}
+#app{max-width:560px;margin:0 auto;min-height:100%;display:flex;flex-direction:column;gap:16px;padding:max(16px,env(safe-area-inset-top)) max(16px,env(safe-area-inset-right)) max(22px,env(safe-area-inset-bottom)) max(16px,env(safe-area-inset-left))}
+h1,h2,.big,.t,.disp{font-family:"Lilita One",Impact,system-ui,sans-serif;font-weight:400;letter-spacing:.3px}
+h1{font-size:clamp(50px,15vw,72px);line-height:.95;margin:4px 0 0;color:var(--ac);text-shadow:0 5px 0 var(--hot)}
+h2{font-size:20px;margin:0 0 10px}
+p{margin:0}
+.sub{color:var(--soft);font-size:17px}
+button,input{font:inherit}
+button{cursor:pointer;border:0;border-radius:18px;min-height:50px;padding:10px 16px;background:var(--panel2);color:var(--on);font-weight:900;transition:transform .08s}
+button:focus-visible,input:focus-visible{outline:4px solid var(--ac);outline-offset:3px}
+button:active{transform:scale(.97)}
+.go{background:var(--ac);color:var(--ink);font-family:"Lilita One",Impact,sans-serif;font-weight:400;font-size:26px;min-height:66px;width:100%;box-shadow:0 6px 0 #b38f00}
+.go:active{box-shadow:0 2px 0 #b38f00;transform:translateY(4px)}
+.go:disabled{opacity:.45;cursor:default}
+.ghost{background:transparent;color:var(--soft);border:2px solid #6e2448}
+.hero{position:relative}
+.hero svg{width:100%;height:auto;display:block}
+.panel{background:var(--panel);border-radius:26px;padding:18px;display:flex;flex-direction:column;gap:22px}
+.hint{color:var(--soft);font-size:14px;font-weight:700}
+form{display:flex;gap:8px}
+form button{background:var(--hot);color:#fff;min-width:72px}
+input{flex:1;font-size:17px;min-height:54px;border:2px solid #7a2a52;border-radius:16px;padding:8px 14px;background:var(--bg);color:var(--on)}
+input::placeholder{color:#b07a92}
+.chips{display:flex;flex-wrap:wrap;gap:8px;list-style:none;margin:12px 0 0;padding:0}
+.chip{display:inline-flex;align-items:center;gap:2px;background:var(--pc);color:var(--ink);border-radius:999px;padding:4px 4px 4px 14px;font-weight:900;font-size:17px;max-width:100%}
+.chip span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.chip button{min-height:36px;min-width:36px;padding:0;border-radius:50%;background:rgba(0,0,0,.12);color:var(--ink);font-size:20px;line-height:1}
+.seg{display:grid;grid-template-columns:repeat(auto-fit,minmax(0,1fr));gap:8px;background:var(--bg);padding:6px;border-radius:20px}
+.seg button{font-size:15px;padding:8px 6px;line-height:1.2;background:transparent;color:var(--soft);min-height:52px}
+.seg button[aria-pressed=true]{background:var(--ac);color:var(--ink)}
+.seg button[aria-pressed=true] .hint{color:var(--ink);opacity:.7}
+.cats{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}
+.cats button{display:flex;flex-direction:column;align-items:flex-start;text-align:left;gap:2px;min-height:76px;font-size:17px;background:var(--bg);color:var(--soft);border:2px dashed #6e2448}
+.cats small{font-weight:700;font-size:13px;opacity:.85}
+.cats button[aria-pressed=true]{background:var(--c);color:var(--ci);border:2px solid transparent}
+.k-leve{--c:#2f6bff;--ci:#fff}.k-traira{--c:#ffd400;--ci:#1a0610}.k-constr{--c:#ff8a1f;--ci:#1a0610}.k-picante{--c:#ff2f7a;--ci:#fff}
+.row{display:flex;gap:8px;align-items:center;justify-content:space-between}
+.row button{min-height:44px;padding:6px 14px;font-size:15px}
+.count{font-size:14px;color:var(--soft);text-align:center}
+.prog{height:6px;background:var(--panel);border-radius:9px;overflow:hidden}
+.prog i{display:block;height:100%;background:var(--ac);border-radius:9px}
+.deck{position:relative;margin:6px 4px 10px;flex:1;display:flex;min-height:340px;perspective:1200px}
+.deck::before,.deck::after{content:"";position:absolute;inset:0;border-radius:30px}
+.deck::before{background:#5e1a3d;transform:rotate(-5deg) translate(-6px,8px)}
+.deck::after{background:#7a2350;transform:rotate(3deg) translate(6px,4px)}
+.card{position:relative;z-index:1;flex:1;background:var(--c);color:var(--ci);border-radius:30px;padding:24px 22px 22px;display:flex;flex-direction:column;gap:12px;box-shadow:0 18px 40px rgba(0,0,0,.45);overflow:hidden;animation:flip .55s cubic-bezier(.2,.8,.25,1) both;transform-origin:50% 50%}
+.card::after{content:"";position:absolute;right:-60px;bottom:-60px;width:220px;height:220px;border-radius:50%;background:rgba(255,255,255,.12)}
+@keyframes flip{from{transform:rotateY(-90deg) scale(.92)}to{transform:none}}
+.tag{align-self:flex-start;background:rgba(0,0,0,.22);color:inherit;border-radius:999px;padding:3px 14px;font-weight:900;font-size:14px}
+.k-traira .tag,.k-constr .tag{background:rgba(26,6,16,.14)}
+.q{font-weight:900;font-size:19px;margin-top:auto;opacity:.8}
+.t{font-size:clamp(30px,9vw,42px);line-height:1.06;margin-bottom:auto;position:relative;z-index:1}
+.brand{font-family:"Lilita One",Impact,sans-serif;font-size:18px;align-self:flex-end;opacity:.6;position:relative;z-index:1}
+.mini{background:var(--c,var(--panel));color:var(--ci,var(--on));border-radius:20px;padding:14px 16px}
+.mini .hint{color:inherit;opacity:.75}
+.mini .t{font-size:23px}
+.center{text-align:center;display:flex;flex-direction:column;gap:14px;justify-content:center;align-items:center;flex:1}
+.big{font-size:clamp(46px,15vw,78px);line-height:1;color:var(--ac);overflow-wrap:anywhere}
+.pass .who{background:var(--pc);color:var(--ink);border-radius:28px;padding:18px 26px;font-family:"Lilita One",Impact,sans-serif;font-size:clamp(44px,14vw,72px);line-height:1;overflow-wrap:anywhere;max-width:100%;box-shadow:0 10px 0 rgba(0,0,0,.3)}
+.eye{width:120px;height:auto}
+.names{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:10px}
+.names button{min-height:68px;font-size:20px;overflow-wrap:anywhere;background:var(--panel);color:var(--on);border:3px solid var(--pc);display:flex;align-items:center;gap:10px;text-align:left}
+.names button::before{content:"";flex:none;width:14px;height:14px;border-radius:50%;background:var(--pc)}
+.names button[aria-pressed=true]{background:var(--pc);color:var(--ink)}
+.names button[aria-pressed=true]::before{background:var(--ink)}
+.bars{display:flex;flex-direction:column;gap:10px}
+.bar{display:grid;grid-template-columns:minmax(0,7em) minmax(0,1fr) 2.2em;gap:10px;align-items:center;font-weight:900}
+.bar span:first-child{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.bar i{display:block;height:24px;background:var(--pc);border-radius:10px;min-width:8px}
+.bar b{text-align:right}
+.win{display:flex;flex-direction:column;align-items:center;gap:10px;padding:22px 16px 26px;border-radius:30px;background:radial-gradient(80% 90% at 50% 0,rgba(255,212,0,.28),transparent 70%),var(--panel);text-align:center}
+.win .label{color:var(--soft);font-size:17px}
+.win .names2{display:flex;flex-wrap:wrap;justify-content:center;gap:10px}
+.win .chip{font-family:"Lilita One",Impact,sans-serif;font-weight:400;font-size:clamp(34px,11vw,56px);padding:8px 22px;line-height:1.05;animation:bump .6s cubic-bezier(.2,1.4,.4,1) both}
+@keyframes bump{from{transform:scale(.3)}to{transform:none}}
+.crown{width:64px;height:auto}
+.pena{background:var(--ac);color:var(--ink);border-radius:24px;padding:18px;font-size:20px;font-weight:900;line-height:1.3}
+.pena small{display:block;font-size:14px;font-weight:800;opacity:.75;margin-top:4px}
+.podium{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;align-items:end;padding-top:8px}
+.pod{display:flex;flex-direction:column;align-items:center;gap:8px;text-align:center}
+.pod .nm{background:var(--pc);color:var(--ink);border-radius:999px;padding:4px 12px;font-weight:900;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.pod .blk{width:100%;border-radius:18px 18px 8px 8px;background:var(--panel2);display:flex;flex-direction:column;align-items:center;justify-content:flex-start;padding-top:10px;font-family:"Lilita One",Impact,sans-serif;font-size:36px;color:var(--ac)}
+.pod .blk small{font-family:Nunito,sans-serif;font-size:13px;font-weight:800;color:var(--soft)}
+.pod.p1 .blk{height:150px;background:var(--hot);color:#fff}.pod.p1 .blk small{color:#fff}
+.pod.p2 .blk{height:110px}.pod.p3 .blk{height:80px}
+.toast{position:fixed;left:50%;bottom:max(24px,env(safe-area-inset-bottom));transform:translateX(-50%);background:var(--ac);color:var(--ink);border-radius:999px;padding:12px 20px;font-weight:900;z-index:9;pointer-events:none;box-shadow:0 8px 24px rgba(0,0,0,.4);white-space:nowrap}
+#cd{position:fixed;inset:0;background:var(--hot);display:flex;align-items:center;justify-content:center;z-index:8;font-family:"Lilita One",Impact,sans-serif;color:#fff;font-size:min(46vw,260px);text-shadow:0 10px 0 rgba(0,0,0,.25)}
+#cd[hidden]{display:none}
+#cd span{animation:pop .8s ease-out both}
+@keyframes pop{from{transform:scale(.4);opacity:0}30%{transform:scale(1.12);opacity:1}to{transform:scale(1)}}
+@media(prefers-reduced-motion:reduce){.card,.win .chip,#cd span{animation:none}button:active,.go:active{transform:none}}
+.foot{font-size:13px;color:var(--soft);text-align:center}
+</style>
+</head>
+<body>
+<main id="app"><h1>Dedo-Duro</h1><p class="sub">Carregando as cartas...</p></main>
+<div id="cd" hidden></div>
+<script>
+{
+const CARDS={
+leve:[
+"dormir no próprio aniversário","se atrasar pro próprio casamento","esquecer o nome de alguém dois segundos depois de ouvir","mandar um áudio de 7 minutos pra dizer “ok”","responder “kkkk” sem ter lido nada","se perder usando GPS","chorar vendo desenho animado","virar coach depois de ler um livro","comprar um curso e nunca abrir","começar a dieta na segunda e largar na segunda à tarde","falar “tô chegando” ainda deitado na cama","deixar o celular cair na privada","puxar papo com o motorista do Uber por 40 minutos","ficar amigo do garçom em 10 minutos","discutir com o robô do atendimento","cantar a letra errada com toda a confiança do mundo","ter 3 mil e-mails não lidos","esquecer onde estacionou o carro","dormir no cinema e roncar","rir no meio de um momento sério","esquecer o próprio endereço pedindo pizza","perder a chave dentro de casa","tropeçar no nada e fingir que foi de propósito","mandar “bom dia” no grupo às 3 da tarde","fingir que entende de vinho","abrir a geladeira dez vezes esperando aparecer comida","tirar 200 fotos pra postar uma","dizer “só mais um episódio” e ver a temporada inteira","acreditar em corrente de WhatsApp","dar presente reciclado","esquecer a senha do próprio celular","ficar duas horas escolhendo filme e dormir no começo","já sair cambaleando depois do primeiro copo","falar “na minha época” com 25 anos","viciar em joguinho de fazendinha","fazer tatuagem por impulso","entrar na loja pra comprar uma coisa e sair com dez","pedir desconto até em farmácia","adotar um gato de rua e virar empregado dele","perder o voo por estar no free shop","comer pizza fria no café da manhã","ganhar discussão no grito","falar sozinho no mercado","ser o último a entender a piada","reclamar que a comida tá demorando cinco minutos depois de pedir","arrumar briga com o vizinho por causa de vaga","comprar uma planta e matar em uma semana","fazer amizade com a vizinhança só por causa do bolo","fotografar a comida antes de deixar alguém comer","desistir da academia depois de pagar o ano inteiro","dar opinião sobre tudo sem saber de nada","cair na lábia de qualquer vendedor de shopping","colocar dez alarmes e não acordar com nenhum","rir da própria piada antes de terminar de contar","pedir sempre o mesmo prato em qualquer restaurante","ter mais de cem abas abertas no navegador","contar a mesma história pela quinta vez achando que é novidade","mandar figurinha em vez de responder a pergunta"
+],
+traira:[
+"falar mal de alguém desta roda pelas costas","contar um segredo do grupo depois de duas cervejas","dar um perdido no rolê sem avisar ninguém","sumir na hora que chega a conta","pegar dinheiro emprestado e “esquecer” de pagar","falar mal de alguém e depois curtir a foto da pessoa","ficar com o crush de um amigo","ficar com o ex de um amigo","dar golpe na vaquinha do churrasco","ir no churrasco sem levar nada e ainda levar marmita","pedir carona e nunca dividir a gasolina","não devolver a roupa emprestada","esquecer o aniversário do melhor amigo","sumir no dia que o amigo precisa de ajuda na mudança","marcar o rolê e ser o único que não vai","dar spoiler de propósito","rir da desgraça do amigo antes de ajudar","printar a conversa e mandar pra outro grupo","ter um grupo paralelo sem metade desta roda","dizer que tá doente pra não ir no aniversário e postar foto no bar","deixar alguém de porre voltar sozinho pra casa","trocar a galera por um rolê melhor na última hora","cobrar Pix de 3 reais","dizer que o Pix caiu bem na hora de pagar","prometer segredo e contar pro mozão no mesmo dia","sumir quando começa a namorar","só aparecer quando precisa de favor","ler a conversa do celular dos outros","dizer “tô sem dinheiro” e postar foto na praia no dia seguinte","fingir que não viu a mensagem por três dias","bloquear alguém só pra não pagar o que deve","prometer que paga a rodada e ir embora antes","abandonar o amigo no meio da viagem","vender pro amigo coisa usada dizendo que é nova","comer e não ajudar a lavar a louça","pedir emprestado o carregador e levar pra casa","contar a mesma mentira em três versões diferentes","pegar a melhor cama da viagem sem perguntar","pedir o Pix do presente de volta","fazer dois amigos brigarem e sair de fininho","dar ghosting em todo mundo por um mês","esquecer o cachorro do amigo no petshop","apagar a mensagem antes da pessoa ler","colar do amigo na prova e tirar nota maior","furar a fila e xingar quem reclamou","ir no casamento só pela comida","guardar rancor de uma brincadeira de 2015","rir do amigo na frente do crush dele","pedir a senha do streaming e nunca dividir a conta","cancelar o rolê porque ficou com preguiça e culpar a chuva","levar o crédito pela ideia de outra pessoa","pegar o último pedaço de pizza e dizer que ninguém queria","marcar o amigo em foto feia de propósito","concordar com todo mundo na frente e discordar no outro grupo","esquecer o amigo esperando na porta da balada","dividir a conta por igual tendo pedido o prato mais caro","vender o ingresso do show que tinha prometido pro amigo","aceitar ser padrinho e sumir antes do casamento","usar o streaming do amigo e bagunçar todos os perfis","comer a comida do amigo na geladeira e negar até a morte","dar unfollow no amigo depois de uma discussão boba","sair do grupo da viagem logo depois que pedem o Pix da casa","dizer que tá sem fome e comer a batata de todo mundo","chegar no rolê e ficar só no celular a noite inteira","votar em alguém só pra se vingar da última rodada","escolher o restaurante mais caro quando é o amigo que paga","gastar dez reais no amigo secreto de cinquenta","aparecer no aniversário do amigo sem presente e com acompanhante"
+],
+constr:[
+"peidar em reunião online com a câmera ligada","chamar o chefe de “amor” sem querer","mandar áudio falando mal de alguém pra própria pessoa","ser pego cantando sozinho no carro no sinal","cair na frente do crush","rasgar a calça em público","ficar preso no banheiro de um lugar chique","entupir o banheiro na casa da sogra","acenar de volta pra quem não estava acenando","abraçar um estranho achando que era um amigo","curtir foto antiga do crush stalkeando","chorar na frente do chefe","vomitar no carro do aplicativo","levar o notebook pro banheiro com a câmera ligada","passar o encontro inteiro com comida no dente","falar alto no fone achando que estava baixo","mandar “te amo” no grupo do trabalho","virar meme do vídeo da festa","gritar gol do time errado","roncar em reunião","falar mal da festa dentro da festa","aplaudir quando o avião pousa","tentar abrir o carro errado no estacionamento","mostrar a foto errada do celular pra família","ser o único fantasiado na festa","esquecer a letra no meio do parabéns","ser pego conversando com o cachorro com voz de bebê","cuspir comida em alguém falando de boca cheia","ficar preso na porta giratória do banco com todo mundo olhando","ver o story do crush às 4 da manhã e ser o primeiro","ter a lista de pesquisas do Google mostrada no telão","dormir e babar no ombro de um estranho","ser pego cheirando a própria axila","errar o próprio nome na hora de se apresentar","chamar a sogra de “mãe” no primeiro almoço","comer algo que caiu no chão na frente de todo mundo","pedir em namoro e levar um não em público","ser flagrado ensaiando discurso no espelho","ser pego fazendo dancinha de vídeo no trabalho","mandar áudio do banheiro sem perceber o barulho","esquecer o microfone ligado falando mal da reunião","ser reconhecido no mercado de pijama","responder alguém que estava falando no fone com outra pessoa","empurrar três vezes uma porta que era de puxar","chorar no salão por causa do corte de cabelo","pedir a conta pra alguém que nem era garçom","responder “você também” quando o garçom diz “bom apetite”","errar o nome dos noivos no meio do discurso do casamento","ser pego imitando alguém que estava logo atrás","entrar no banheiro errado e só perceber lá dentro","sair do banheiro com papel higiênico preso no sapato","dar tchau pra alguém e depois ir embora pro mesmo lado","ter o cartão recusado na frente do date","rir tão alto que sai refrigerante pelo nariz","deixar o celular tocar funk no volume máximo no meio de uma palestra","atender a porta esquecendo que estava de máscara de skincare"
+],
+picante:[
+"ter um crush secreto em alguém desta roda","já ter sonhado com alguém desta roda","manter três contatinhos ao mesmo tempo","salvar o contatinho com o nome de “Mecânico”","mandar “tá acordado?” depois da meia-noite","voltar com o ex só por uma noite","tirar a aliança pra ir na balada","dar em cima do segurança pra entrar na festa","marcar dois encontros no mesmo dia","beijar no primeiro encontro e sumir","levar o contatinho no almoço da família","ficar com alguém do trabalho e fingir que nada aconteceu","ter uma playlist só pra conquista","esquecer o nome de quem beijou na mesma noite","dar em cima de duas pessoas do mesmo rolê","ser o primeiro a se agarrar com alguém na festa","postar foto com outra pessoa só pra fazer ciúmes","mentir sobre quantos ex já teve","chamar todo contatinho do mesmo apelido pra não errar o nome","flertar com o professor da academia","dar match com o chefe no aplicativo","voltar pra casa com a roupa da noite anterior","aparecer com um chupão no trabalho","ter um date marcado neste exato momento","mandar mensagem picante pro grupo errado","beijar mais de três pessoas na mesma noite","dizer que foi “só conversa” depois de passar a noite com o crush","ficar com o melhor amigo do ex uma semana depois do término","stalkear o novo contatinho do ex","esconder o celular quando o parceiro chega","ficar com alguém só por causa da casa com piscina","dizer “eu te amo” na primeira semana","ir no casamento do ex pra roubar a cena dos noivos","sumir da festa com alguém e voltar com o cabelo bagunçado","ter um ex em cada bairro da cidade","inventar um mozão imaginário pra fugir de cantada","responder story de alguém comprometido com foguinho","dar em cima do primo de um amigo no casamento","usar foto de dez anos atrás no aplicativo de paquera","jurar que nunca pegaria alguém e pegar na mesma semana","pedir pro amigo pegar o número do crush por você","marcar encontro no mesmo lugar onde levou o ex","voltar do Carnaval com um contatinho em cada bloco","contar detalhes do date pro grupo antes do date acabar","ficar com alguém desta roda se a noite estivesse boa","beijar alguém só pra ganhar uma aposta","chorar no ombro do ex depois da balada","dar em cima do vizinho na portaria","postar story só pros “melhores amigos” pro crush ver","planejar o casamento no caminho de volta do primeiro encontro","apagar todas as fotos com o ex e guardar uma escondida","mandar indireta por mensagem pro crush que tá do lado","aceitar um date só pelo jantar de graça","ficar com alguém pra esquecer o ex e só falar do ex","mandar a mesma cantada pra cinco pessoas diferentes","ter ciúme de alguém que nem é seu","passar três horas se arrumando pra encontrar o crush “por acaso”","fingir que gosta da banda do crush só pra puxar assunto","esquecer o aniversário de namoro e lembrar o do ex","chamar o crush pra “ver um filme” e ninguém lembrar do filme","terminar por mensagem e mudar o status no mesmo minuto"
+]};
+const CATS=[["leve","Leve","zoeira de boa"],["traira","Amigo traíra","quem é o pior amigo"],["constr","Vergonha","mico e constrangimento"],["picante","Picante +18","malícia, sem baixaria"]];
+const CATN=Object.fromEntries(CATS.map(c=>[c[0],c[1]]));
+const PRENDAS=["Imita alguém da roda até a próxima carta. O grupo escolhe quem.","Fala com sotaque de gringo nas próximas duas cartas.","Faz 10 polichinelos contando em voz alta.","Canta o refrão de uma música que o grupo escolher.","Elogia cada pessoa da roda, olhando no olho.","Fica de pé até a próxima carta.","Conta a história mais vergonhosa que já viveu.","Faz uma declaração de amor dramática pro objeto mais perto.","Imita uma galinha botando ovo.","Só pode falar cantando até a próxima carta.","Narra a próxima carta como locutor de futebol.","Dança 15 segundos sem música.","Fica 30 segundos sério enquanto a roda tenta te fazer rir.","Mostra o último emoji que usou e explica por quê.","Confirma ou desmente a carta, com detalhes.","Escolhe alguém pra pagar a próxima prenda junto com você.","Fala de você mesmo na terceira pessoa até a próxima carta.","Faz uma pose de estátua por 20 segundos.","Conta uma qualidade e um defeito de quem votou em você.","Deixa a roda escolher seu apelido até o fim do jogo."];
+const MODES=[["gole","Gole"],["prenda","Prenda"],["zoeira","Só zoeira"]];
+const VOTES=[["secreta","Secreta","passa o celular"],["aberta","Aberta","3, 2, 1, aponta"]];
+const PC=["#ffd400","#3ad1ff","#ff8a1f","#ff6fb1","#b79bff","#6ff0c4","#ff6b5b","#d7f25a"];
+const KEY="dedo-duro-v1";
+const app=document.getElementById("app"),cd=document.getElementById("cd");
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const def=()=>({scr:"home",players:[],mode:"gole",cats:{leve:true,traira:true,constr:true,picante:true},vote:"secreta",deck:[],used:[],cur:null,votes:[],vi:0,pick:[],score:{},res:null,back:"card",n:0,vib:true,snd:true});
+let S=def();
+const total=()=>CATS.filter(c=>S.cats[c[0]]).reduce((a,c)=>a+CARDS[c[0]].length,0);
+const shuffle=a=>{for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+const text=id=>{const[c,i]=id.split(":");return CARDS[c]?.[+i]};
+const pc=i=>`--pc:${PC[(i<0?0:i)%PC.length]}`;
+const pcn=n=>pc(S.players.indexOf(n));
+function build(){
+  let d=[];for(const c in CARDS)if(S.cats[c])CARDS[c].forEach((_,i)=>d.push(c+":"+i));
+  const fresh=d.filter(x=>!S.used.includes(x));
+  S.deck=shuffle(fresh);
+}
+function next(){
+  if(!S.deck.length)build();
+  if(!S.deck.length){S.scr="fim";return}
+  S.cur=S.deck.pop();S.used.push(S.cur);S.n++;S.scr="card";
+}
+let toastT;
+function toast(m){document.querySelector(".toast")?.remove();const t=document.createElement("div");t.className="toast";t.textContent=m;document.body.append(t);clearTimeout(toastT);toastT=setTimeout(()=>t.remove(),1800)}
+const pressed=b=>`aria-pressed="${b}"`;
+const hand=`<svg viewBox="0 0 360 210" role="img" aria-label="Mão de luva apontando o dedo pra uma carta">
+<g stroke-linejoin="round">
+<rect x="250" y="20" width="96" height="130" rx="16" transform="rotate(10 298 85)" fill="#ff2f7a"/>
+<rect x="232" y="34" width="96" height="130" rx="16" transform="rotate(-6 280 99)" fill="#ffd400"/>
+</g>
+<text x="280" y="124" text-anchor="middle" transform="rotate(-6 280 99)" font-family="Lilita One,Impact,sans-serif" font-size="72" fill="#2a0718">?</text>
+<ellipse cx="140" cy="196" rx="120" ry="9" fill="#000" opacity=".35"/>
+<g stroke="#14030b" stroke-width="6" stroke-linejoin="round" stroke-linecap="round">
+<rect x="6" y="78" width="62" height="88" rx="12" fill="#3ad1ff"/>
+<path d="M18 92v60M34 92v60M50 92v60" fill="none" stroke-width="4" opacity=".4"/>
+<rect x="54" y="66" width="118" height="110" rx="44" fill="#fff"/>
+<rect x="128" y="104" width="64" height="26" rx="13" fill="#fff"/>
+<rect x="128" y="128" width="60" height="26" rx="13" fill="#fff"/>
+<rect x="124" y="152" width="54" height="24" rx="12" fill="#fff"/>
+<rect x="140" y="68" width="160" height="38" rx="19" fill="#fff"/>
+<rect x="92" y="44" width="70" height="30" rx="15" fill="#fff" transform="rotate(-18 127 59)"/>
+<path d="M86 100c10 10 10 34 0 46" fill="none" stroke-width="4" opacity=".35"/>
+</g>
+<path d="M314 58l18-14M318 87h24M314 114l18 14" fill="none" stroke="#ffd400" stroke-width="7" stroke-linecap="round"/>
+</svg>`;
+const eye=`<svg class="eye" viewBox="0 0 120 70" aria-hidden="true"><path d="M6 35C26 8 94 8 114 35C94 62 26 62 6 35Z" fill="#fff"/><circle cx="60" cy="35" r="18" fill="#2a0718"/><path d="M10 18l100 36" stroke="#ff2f7a" stroke-width="9" stroke-linecap="round"/></svg>`;
+const crown=`<svg class="crown" viewBox="0 0 64 44" aria-hidden="true"><path d="M4 38L8 10L22 24L32 4L42 24L56 10L60 38Z" fill="#ffd400"/><rect x="4" y="36" width="56" height="6" rx="2" fill="#ff8a1f"/></svg>`;
+const mini=()=>{const c=S.cur.split(":")[0];return `<div class="mini k-${c}"><p class="hint">Quem é mais capaz de</p><p class="t">${esc(text(S.cur))}?</p></div>`};
+const screens={
+home(){
+  const ok=S.players.length>=3&&total()>0;
+  const going=S.n>0;
+  return `<header><h1>Dedo-Duro</h1><p class="sub" style="margin-top:10px">Cada carta, a roda aponta quem é o amigo mais capaz daquilo. Quem levar mais dedo paga.</p></header>
+  <div class="hero">${hand}</div>
+  <section class="panel">
+    <div><h2>Quem tá na roda</h2>
+    <form id="addf"><input id="pname" placeholder="Nome do amigo" maxlength="18" autocomplete="off" enterkeyhint="done" aria-label="Nome do amigo"><button type="submit">Pôr</button></form>
+    <ul class="chips">${S.players.map((p,i)=>`<li class="chip" style="${pc(i)}"><span>${esc(p)}</span><button data-a="rm" data-v="${i}" aria-label="Tirar ${esc(p)}">×</button></li>`).join("")}</ul>
+    <p class="hint" style="margin-top:10px">${S.players.length<3?`Faltam ${3-S.players.length} pra começar (mínimo 3).`:`${S.players.length} na roda.`}</p></div>
+    <div><h2>Castigo de quem levar mais voto</h2><div class="seg">${MODES.map(m=>`<button data-a="mode" data-v="${m[0]}" ${pressed(S.mode===m[0])}>${m[1]}</button>`).join("")}</div></div>
+    <div><h2>Cartas</h2><div class="cats">${CATS.map(c=>`<button class="k-${c[0]}" data-a="cat" data-v="${c[0]}" ${pressed(!!S.cats[c[0]])}>${c[1]}<small>${CARDS[c[0]].length} cartas, ${c[2]}</small></button>`).join("")}</div>
+    <p class="hint" style="margin-top:10px">${total()} cartas no baralho. Carta que já saiu não repete até acabar tudo.</p></div>
+    <div><h2>Efeitos</h2><div class="seg"><button data-a="fx" data-v="vib" ${pressed(!!S.vib)}>Vibração ${S.vib?"ligada":"desligada"}</button><button data-a="fx" data-v="snd" ${pressed(!!S.snd)}>Som ${S.snd?"ligado":"desligado"}</button></div></div>
+    <div><h2>Votação</h2><div class="seg">${VOTES.map(v=>`<button data-a="vote" data-v="${v[0]}" ${pressed(S.vote===v[0])}>${v[1]}<br><span class="hint">${v[2]}</span></button>`).join("")}</div></div>
+  </section>
+  <button class="go" data-a="start" ${ok?"":"disabled"}>${going?"Continuar o jogo":"Bora jogar"}</button>
+  ${going?`<div class="row"><button class="ghost" data-a="rank">Ver ranking</button><button class="ghost" data-a="reset">Zerar tudo</button></div>`:""}
+  <p class="foot">Jogo pra maiores de 18. Bebam com juízo e tenham sempre opção sem álcool.</p>`;
+},
+card(){
+  const c=S.cur.split(":")[0],all=S.n+S.deck.length;
+  return `<div class="row"><button class="ghost" data-a="home">Menu</button><span class="count">Carta ${S.n} · faltam ${S.deck.length}</span><button class="ghost" data-a="rank">Ranking</button></div>
+  <div class="prog"><i style="width:${all?S.n/all*100:0}%"></i></div>
+  <div class="deck"><article class="card k-${c}"><span class="tag">${CATN[c]}</span><p class="q">Quem é mais capaz de</p><p class="t">${esc(text(S.cur))}?</p><span class="brand">Dedo-Duro</span></article></div>
+  <button class="go" data-a="vote1">${S.vote==="secreta"?"Votar escondido":"Contar 3, 2, 1"}</button>
+  <button class="ghost" data-a="skip">Pular carta</button>`;
+},
+pass(){
+  return `<div class="center pass">${eye}<p class="sub">Passa o celular pro</p><p class="who" style="${pc(S.vi)}">${esc(S.players[S.vi])}</p><p class="sub">O resto da roda não espia, hein.</p></div>
+  <button class="go" data-a="me">Sou eu, vou votar</button>
+  <p class="foot">Voto ${S.vi+1} de ${S.players.length}</p>`;
+},
+vote(){
+  return `${mini()}
+  <h2>${esc(S.players[S.vi])}, aponta o dedo:</h2>
+  <div class="names">${S.players.map((p,i)=>`<button data-a="v" data-v="${i}" style="${pc(i)}">${esc(p)}</button>`).join("")}</div>
+  <p class="foot">Pode votar em si mesmo, se tiver coragem.</p>`;
+},
+pick(){
+  return `${mini()}
+  <h2>Quem levou mais dedo? Se empatou, marca todos.</h2>
+  <div class="names">${S.players.map((p,i)=>`<button data-a="pk" data-v="${i}" style="${pc(i)}" ${pressed(S.pick.includes(i))}>${esc(p)}</button>`).join("")}</div>
+  <button class="go" data-a="pkok" ${S.pick.length?"":"disabled"}>Confirmar</button>
+  <button class="ghost" data-a="count">Contar de novo</button>`;
+},
+res(){
+  const r=S.res;
+  const max=Math.max(1,...r.tally.map(t=>t[1]));
+  return `<section class="win">${crown}<p class="label">${r.w.length>1?"Empate! Os culpados são":"O dedo-duro apontou"}</p>
+  <div class="names2">${r.w.map(i=>`<span class="chip" style="${pc(i)}">${esc(S.players[i])}</span>`).join("")}</div></section>
+  ${mini()}
+  ${r.tally.length?`<div class="bars">${r.tally.map(t=>`<div class="bar" style="${pc(t[0])}"><span>${esc(S.players[t[0]])}</span><i style="width:${t[1]/max*100}%"></i><b>${t[1]}</b></div>`).join("")}</div>`:""}
+  <div class="pena">${esc(r.txt)}${r.sub?`<small>${esc(r.sub)}</small>`:""}</div>
+  <button class="go" data-a="next">Próxima carta</button>
+  <button class="ghost" data-a="rank">Ranking dos piores amigos</button>`;
+},
+rank(){
+  const rows=S.players.map(p=>[p,S.score[p]||0]).sort((a,b)=>b[1]-a[1]);
+  const max=Math.max(1,...rows.map(r=>r[1]));
+  const top=rows[0]&&rows[0][1]>0;
+  const pod=[[rows[1],2],[rows[0],1],[rows[2],3]].filter(x=>x[0]);
+  const rest=rows.slice(3);
+  return `<div class="center" style="flex:0"><p class="sub">Pior amigo da noite até agora</p><p class="big">${top?esc(rows[0][0]):"Ninguém ainda"}</p></div>
+  <section class="panel"><div class="podium">${pod.map(([r,k])=>`<div class="pod p${k}" style="${pcn(r[0])}">${k===1&&top?crown:""}<span class="nm">${esc(r[0])}</span><div class="blk">${r[1]}<small>${k}º lugar</small></div></div>`).join("")}</div>
+  ${rest.length?`<div class="bars">${rest.map(r=>`<div class="bar" style="${pcn(r[0])}"><span>${esc(r[0])}</span><i style="width:${r[1]/max*100}%"></i><b>${r[1]}</b></div>`).join("")}</div>`:""}
+  <p class="hint">Cada vez que alguém é o mais votado de uma carta ganha 1 ponto. Ponto aqui não é bom sinal.</p></section>
+  <button class="go" data-a="back">Voltar</button>`;
+},
+fim(){
+  return `<div class="center"><p class="big">Acabou o baralho!</p><p class="sub">Vocês viram todas as ${total()} cartas. Dá pra embaralhar tudo de novo.</p></div>
+  <button class="go" data-a="again">Embaralhar de novo</button><button class="ghost" data-a="rank">Ver ranking</button><button class="ghost" data-a="home">Menu</button>`;
+}};
+let AC=null;
+function tone(kind){
+  if(!S.snd)return;
+  try{
+    AC=AC||new (window.AudioContext||window.webkitAudioContext)();
+    if(AC.state==="suspended")AC.resume();
+    const seq={flip:[[520,.05],[780,.07]],tick:[[880,.06]],go:[[660,.08],[990,.14]],reveal:[[392,.1],[523,.1],[659,.1],[784,.25]],vote:[[700,.05],[500,.06]]}[kind]||[[600,.08]];
+    let t=AC.currentTime;
+    for(const[f,d]of seq){const o=AC.createOscillator(),g=AC.createGain();o.type="triangle";o.frequency.value=f;g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(.25,t+.01);g.gain.exponentialRampToValueAtTime(.0001,t+d);o.connect(g).connect(AC.destination);o.start(t);o.stop(t+d+.02);t+=d*.9}
+  }catch(e){}
+}
+function buzz(p){if(!S.vib)return;try{navigator.vibrate&&navigator.vibrate(p)}catch(e){}}
+const fx={flip:()=>{buzz(25);tone("flip")},vote:()=>{buzz(35);tone("vote")},tick:()=>{buzz(40);tone("tick")},go:()=>{buzz(120);tone("go")},reveal:()=>{buzz([90,60,180]);tone("reveal")}};
+function render(){
+  const draft=document.getElementById("pname")?.value||"";
+  if(!screens[S.scr]||(S.scr!=="home"&&S.scr!=="fim"&&S.scr!=="rank"&&!S.cur))S.scr="home";
+  app.innerHTML=screens[S.scr]();
+  const inp=document.getElementById("pname");if(inp)inp.value=draft;
+  save();window.scrollTo(0,0);
+}
+function result(){
+  let w,tally=[];
+  if(S.vote==="secreta"){
+    tally=S.votes.map((n,i)=>[i,n]).filter(t=>t[1]>0).sort((a,b)=>b[1]-a[1]);
+    const m=tally[0][1];w=tally.filter(t=>t[1]===m).map(t=>t[0]);
+  }else w=S.pick.slice();
+  const uni=S.vote==="secreta"&&w.length===1&&tally[0][1]===S.players.length;
+  w.forEach(i=>{const p=S.players[i];S.score[p]=(S.score[p]||0)+1});
+  let txt,sub="";
+  if(S.mode==="gole"){txt=uni?"Unanimidade! Vira 2 goles.":w.length>1?"Cada um bebe 1 gole.":"Bebe 1 gole.";sub="Vale água ou refri pra quem não bebe.";}
+  else if(S.mode==="prenda"){txt=PRENDAS[Math.floor(Math.random()*PRENDAS.length)];if(uni)sub="Unanimidade: paga em dobro.";}
+  else{txt=w.length>1?"Sem castigo, só a vergonha. Cada um tem 15 segundos pra se defender.":"Sem castigo, só a vergonha. Tem 15 segundos pra se defender.";}
+  S.res={w,tally,txt,sub};S.scr="res";fx.reveal();
+}
+let cdT=[];
+function countdown(){
+  cdT.forEach(clearTimeout);cdT=[];cd.hidden=false;
+  const seq=["3","2","1","Já!"];
+  seq.forEach((s,k)=>cdT.push(setTimeout(()=>{cd.innerHTML=`<span style="${s.length>1?"font-size:.5em":""}">${s}</span>`;k<3?fx.tick():fx.go()},k*800)));
+  cdT.push(setTimeout(()=>{cd.hidden=true;S.pick=[];S.scr="pick";render()},seq.length*800+200));
+}
+const act={
+  rm:v=>{S.players.splice(+v,1)},
+  mode:v=>{S.mode=v},
+  cat:v=>{S.cats[v]=!S.cats[v];S.deck=[]},
+  vote:v=>{S.vote=v},
+  fx:v=>{S[v]=!S[v];if(v==="vib"&&S.vib)buzz(60);if(v==="snd"&&S.snd)tone("tick")},
+  start:()=>{const c=S.cur&&S.cur.split(":")[0];if(c&&S.cats[c]&&S.scr!=="fim")S.scr="card";else next();if(S.scr==="card")fx.flip()},
+  home:()=>{S.scr="home"},
+  rank:()=>{S.back=S.scr;S.scr="rank"},
+  back:()=>{S.scr=S.back&&screens[S.back]&&S.back!=="rank"?S.back:"home"},
+  reset:()=>{const p=S.players,m=S.mode,c=S.cats,v=S.vote,vb=S.vib,sn=S.snd;S=def();S.players=p;S.mode=m;S.cats=c;S.vote=v;S.vib=vb;S.snd=sn;toast("Placar e baralho zerados")},
+  skip:()=>{next();if(S.scr==="card")fx.flip()},
+  next:()=>{next();if(S.scr==="card")fx.flip()},
+  again:()=>{S.used=[];S.deck=[];next();if(S.scr==="card")fx.flip()},
+  vote1:()=>{if(S.vote==="secreta"){S.votes=S.players.map(()=>0);S.vi=0;S.scr="pass"}else{countdown();return false}},
+  count:()=>{countdown();return false},
+  me:()=>{S.scr="vote"},
+  v:v=>{S.votes[+v]++;S.vi++;if(S.vi<S.players.length){fx.vote();S.scr="pass";setTimeout(()=>toast("Voto guardado, passa adiante"),0)}else result()},
+  pk:v=>{const i=+v,k=S.pick.indexOf(i);k<0?S.pick.push(i):S.pick.splice(k,1);buzz(20)},
+  pkok:()=>{if(S.pick.length)result()}
+};
+app.addEventListener("click",e=>{
+  const b=e.target.closest("button[data-a]");if(!b||b.disabled)return;
+  const f=act[b.dataset.a];if(!f)return;
+  if(f(b.dataset.v)!==false)render();
+});
+app.addEventListener("submit",e=>{
+  e.preventDefault();
+  const inp=document.getElementById("pname");const n=inp.value.trim().replace(/\s+/g," ");
+  if(!n)return;
+  if(S.players.some(p=>p.toLowerCase()===n.toLowerCase())){toast("Esse nome já tá na roda");return}
+  if(S.players.length>=16){toast("Máximo de 16 na roda");return}
+  S.players.push(n);inp.value="";buzz(20);render();document.getElementById("pname")?.focus();
+});
+function start(d){
+  let saved=d&&d.players?d:null;
+  if(!saved){try{saved=JSON.parse(localStorage.getItem(KEY)||"null")}catch(e){}}
+  if(saved&&Array.isArray(saved.players))S=Object.assign(def(),saved,{cats:Object.assign(def().cats,saved.cats||{})});
+  if(S.scr==="pass"||S.scr==="vote"||S.scr==="pick")S.scr=S.cur?"card":"home";
+  render();
+}
+window.claude?.hot?.snapshot?.(()=>S);
+window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.hot?.data??{});
+
+}
+</script>
+</body>
+</html>
