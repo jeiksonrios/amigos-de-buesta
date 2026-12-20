@@ -1,7 +1,7 @@
 # Amigo de Buesta (antes Dedo-Duro)
 
 Jogo de festa em roda, com um aparelho só: sai a carta, a roda aponta quem é mais capaz daquilo, o mais votado paga.
-Versão 3 (19/12/2026), tema delegacia. Revisão de 53 erros aplicada. Publicada; o cache do site é o `dedo-duro-v9`.
+Versão 3 (19/12/2026), tema delegacia. Revisão de 53 erros aplicada. Publicada; o cache do site é o `dedo-duro-v10`.
 Site: https://jeiksonrios.github.io/dedo-duro/ · repositório `jeiksonrios/dedo-duro`.
 
 ## Arquivos

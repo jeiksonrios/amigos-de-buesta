@@ -556,7 +556,7 @@ aberta:hand};
 const P=id=>S.pl.find(p=>p.id===id);
 const pc=p=>`--pc:${p.l.c===PRETO?"#756d82":cor(p.l)}`;
 /* mãos agarradas nas duas barras da cela */
-const maos=l=>`<svg class="maos" viewBox="0 -6 120 156" aria-hidden="true">${[29.5,90.5].map(x=>`<g transform="translate(${x} 119)"><path d="M-8 6H8L11 34H-11Z" fill="${cor(l)}" ${o3}/><rect x="-9" y="-10" width="18" height="20" rx="7" fill="${SK[l.s]||SK[0]}" ${o3}/><path d="M-8-3.500H7M-8 3H7" stroke="#1b0714" stroke-width="2.4" stroke-linecap="round"/></g>`).join("")}</svg>`;
+const maos=l=>`<svg class="maos" viewBox="0 -6 120 156" aria-hidden="true">${[29.5,90.5].map(x=>`<g transform="translate(${x} 119)"><rect x="-9" y="-10" width="18" height="20" rx="7" fill="${SK[l.s]||SK[0]}" ${o3}/><path d="M-8-3.500H7M-8 3H7" stroke="#1b0714" stroke-width="2.4" stroke-linecap="round"/></g>`).join("")}</svg>`;
 const sus=(p,m,x="")=>`<div class="sus">${face(p.l,m)}${x}<span class="tag" data-n="${esc(p.n)}">${esc(p.n)}</span></div>`;
 const junta=a=>a.length<2?a.join(""):a.slice(0,-1).join(", ")+" e "+a[a.length-1];
 const vz=n=>n+(n>1?" vezes":" vez"),pts=n=>n+(n===1?" ponto":" pontos");
