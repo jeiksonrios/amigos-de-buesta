@@ -1,5 +1,5 @@
 // Cache offline do jogo. Mudou algum arquivo: aumentar o número da VERSAO antes de publicar.
-const VERSAO = 'dedo-duro-v10';
+const VERSAO = 'amigos-de-buesta-v1';
 const ARQUIVOS = ['./', 'index.html', 'manifest.webmanifest', 'icone-192.png', 'icone-512.png', 'apple-touch-icon.png'];
 const FONTES = ['fonts.googleapis.com', 'fonts.gstatic.com'];
 const LETRAS = 'https://fonts.googleapis.com/css2?family=Lilita+One&family=Nunito:wght@700;900&display=swap';
@@ -23,7 +23,7 @@ self.addEventListener('install', e => {
 
 self.addEventListener('activate', e => {
   e.waitUntil(caches.keys()
-    .then(ns => Promise.all(ns.filter(n => n.startsWith('dedo-duro-') && n !== VERSAO).map(n => caches.delete(n))))
+    .then(ns => Promise.all(ns.filter(n => n.startsWith('amigos-de-buesta-') && n !== VERSAO).map(n => caches.delete(n))))
     .then(() => self.clients.claim()));
 });
 

@@ -1,8 +1,9 @@
 # Amigo de Buesta (antes Dedo-Duro)
 
 Jogo de festa em roda, com um aparelho só: sai a carta, a roda aponta quem é mais capaz daquilo, o mais votado paga.
-Versão 3 (19/12/2026), tema delegacia. Revisão de 53 erros aplicada. Publicada; o cache do site é o `dedo-duro-v10`.
-Site: https://jeiksonrios.github.io/dedo-duro/ · repositório `jeiksonrios/dedo-duro`.
+Versão 3 (19/12/2026), tema delegacia. Revisão de 53 erros aplicada. Publicada; o cache do site é o `amigos-de-buesta-v1`.
+Site: https://jeiksonrios.github.io/amigos-de-buesta/ · repositório `jeiksonrios/amigos-de-buesta` (separado do Dedo-Duro em 20/12/2026).
+Esta é a versão com palavrão e também o original de onde sai a limpa (`..\Dedo-Duro`, gerada por `..\Dedo-Duro-Marca\montar.js`).
 
 ## Arquivos
 - `index.html`: o jogo inteiro (HTML, CSS, JS e cartas). Funciona sozinho; as letras vêm do Google Fonts.
@@ -26,7 +27,8 @@ Site: https://jeiksonrios.github.io/dedo-duro/ · repositório `jeiksonrios/dedo
 ## Para quem mexer no código
 - Trechos só da versão adulta ficam entre `/*18*/` e `/*fim18*/`. O `montar.js` da versão limpa (`..\Dedo-Duro-Marca`) apaga esses trechos.
 - `CARAS` tem as expressões, `feicao()` desenha só olho, boca e extras, `muda()` troca a cara de um boneco na tela e `vive()` decide quem olha para quem. É só desenho: não lê voto nem placar. Com "reduzir movimento" ligado no aparelho, fica parado.
-- Nome (19/12/2026): Amigo de Buesta só aqui. Pasta, repositório, endereço e dados salvos continuam `dedo-duro` para não quebrar quem já instalou; a versão de vender segue Dedo-Duro.
+- Nome: Amigo de Buesta só aqui. Os dados salvos continuam na chave `dedo-duro-v2`, para ninguém perder a partida na mudança de endereço. O cache precisa começar com `amigos-de-buesta-`, porque os dois jogos dividem o mesmo domínio e um apagaria o do outro.
+- Sem aviso de maior de 18 nas duas versões (decisão do Jeikson, 20/12/2026).
 - Tom dos textos: português do Brasil, gíria leve e engraçada, sem termo formal. Portunhol só nas palavras que o Jeikson escolheu: Se fodió, Empató esta buesta, Que fueda (sem uso desde que o migué saiu), Comienzar, Vueltar, Cabuelo, Ruepa, Pruento, Placuar, Secrueto. O resto em português; palavra nova só com OK dele.
 - `TX("texto")` troca o português limpo pela versão debochada, que fica na lista `ES`. A lista familiar (com portunhol) vale nas duas versões; entre as marcas 18 ficam só as trocas com palavra feia, que a versão de vender não leva.
 - Cela do veredito: `.grade` fica sempre na frente das pessoas. `mede()` põe uma barra de cada lado de cada rosto, e `maos()` desenha as mãos segurando.
