@@ -1,7 +1,7 @@
 # Dedo-Duro
 
 Jogo de festa em roda, com um aparelho só: sai a carta, a roda aponta quem é mais capaz daquilo, o mais votado paga.
-Versão 3 (19/12/2026), tema delegacia. Revisão de 53 erros aplicada; cópia local, ainda sem commit nem publicação.
+Versão 3 (19/12/2026), tema delegacia. Revisão de 53 erros aplicada. Publicada; o cache do site é o `dedo-duro-v5`.
 Site: https://jeiksonrios.github.io/dedo-duro/ · repositório `jeiksonrios/dedo-duro`.
 
 ## Arquivos
@@ -10,7 +10,8 @@ Site: https://jeiksonrios.github.io/dedo-duro/ · repositório `jeiksonrios/dedo
 - `icone.svg` e `gerar_icones.py`: refaz os ícones a partir de `icone.svg`.
 
 ## O que tem
-- 3 a 16 pessoas. Tocar no rosto abre o editor: pele, cabelo, cor do cabelo, barba, óculos, detalhe, roupa, cor da roupa, nome e sorteio.
+- 3 a 16 pessoas. Tocar no rosto abre o editor: pele, cabelo, cor do cabelo, barba, óculos, detalhe, roupa, cor da roupa, nome e sorteio. São 30 cabelos, 13 barbas e 17 cores de roupa.
+- Bonecos vivos: olham uns para os outros com desconfiança, disfarçam quando são encarados, fazem careta e reagem ao veredito. A expressão não é escolhida, o jogo troca sozinho (27 caras).
 - Votação escolhida na tela inicial e guardada para a próxima vez:
   - **Secreto**: passa o aparelho; a vez abre sozinha em 3 s, então é um toque por pessoa. Empate vai para o desempate (todo mundo aponta, roleta ou pagam todos).
   - **Apontando**: os rostos ficam na tela da carta; um toque em quem levou já dá o veredito. Tem "Empatou" e contagem 3, 2, 1 opcional.
@@ -24,6 +25,8 @@ Site: https://jeiksonrios.github.io/dedo-duro/ · repositório `jeiksonrios/dedo
 
 ## Para quem mexer no código
 - Trechos só da versão adulta ficam entre `/*18*/` e `/*fim18*/`. O `montar.js` da versão limpa (`..\Dedo-Duro-Marca`) apaga esses trechos.
+- `CARAS` tem as expressões, `feicao()` desenha só olho, boca e extras, `muda()` troca a cara de um boneco na tela e `vive()` decide quem olha para quem. É só desenho: não lê voto nem placar. Com "reduzir movimento" ligado no aparelho, fica parado.
+- Tom dos textos: português do Brasil, gíria leve e engraçada, sem termo formal.
 - `mede()` calcula o tamanho dos rostos, dos nomes e da letra da carta em cada tela.
 - Os pontos de cada caso passam por `soma()`, que registra no `log`; é isso que o Corrigir desfaz.
 
