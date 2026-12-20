@@ -319,12 +319,10 @@ svg[data-f]{transform-origin:50% 100%}
 <div id="cd" hidden></div>
 <script>
 {
-/* Textos da tela em português. TX() troca pela versão debochada, com umas palavras em portunhol, que só existe na versão adulta. */
+/* Textos da tela em português. TX() troca pela versão debochada, com umas palavras em portunhol. A lista familiar vale nas duas versões; o bloco 18 troca por cima só o que tem palavra feia. */
 let NOME="Dedo-Duro",TITULO="<h1>Dedo-Duro</h1>";const ES={},TX=s=>ES[s]??s;
-/*18*/
-NOME="Amigo de Buesta";TITULO=`<h1 class="dois"><small>Amigo de</small>Buesta</h1>`;
-Object.assign(ES,{"Vacilou":"Se fodió",
- "Deu empate, que fase!":"¡Empató esta buesta!",
+Object.assign(ES,{"Vacilou":"Se ferró",
+ "Deu empate, que fase!":"¡Empató esta bagaça!",
  "Começar":"Comienzar",
  "Bora começar":"Bora comienzar",
  "Voltar":"Vueltar",
@@ -338,13 +336,23 @@ Object.assign(ES,{"Vacilou":"Se fodió",
  "Placar":"Placuar",
  "Placar final":"Placuar final",
  "Secreto":"Secrueto",
+ "Sai a carta, a galera aponta o vacilão. Levou mais dedo, paga.":"Sai a carta, a galera aponta o vacilão. Levou mais dedo, se ferrou.",
+ "Castigo do vacilão":"Castigo de quem se ferrar",
+ "Pena dobrada":"Ferrou em dobro",
+ "Condenar":"Ferrar",
+ "E quem vacilou foi…":"E quem se ferrou foi…",
+ "Cúmplices":"Quadrilha",
+ "Ninguém levou. Muito suspeito isso aí.":"Ninguém se ferrou. Muito suspeito isso aí."});
+/*18*/
+NOME="Amigo de Buesta";TITULO=`<h1 class="dois"><small>Amigo de</small>Buesta</h1>`;
+Object.assign(ES,{"Vacilou":"Se fodió",
+ "Deu empate, que fase!":"¡Empató esta buesta!",
  "Toca em quem levou mais dedo":"Toca em quem levou mais dedada",
  "Sai a carta, a galera aponta o vacilão. Levou mais dedo, paga.":"Sai a carta, a galera aponta o vacilão. Levou mais dedada, se lascou.",
  "Castigo do vacilão":"Castigo de quem se lascar",
  "Pena dobrada":"Lascou em dobro",
  "Condenar":"Lascar",
  "E quem vacilou foi…":"E quem se lascou foi…",
- "Cúmplices":"Quadrilha",
  "Ninguém levou. Muito suspeito isso aí.":"Ninguém se lascou. Muito suspeito isso aí."});
 /*fim18*/
 const CARDS={
@@ -369,8 +377,8 @@ const MODES=[["prenda","Prenda"],["zoeira","Só zoeira"]];
 let aviso="Ninguém é obrigado a nada. Pode parar quando quiser.",padrao="prenda",molhado=()=>false;
 /* só na versão adulta: montar.js apaga tudo entre 18 e fim18. Prenda só existe na versão de vender; aqui outro castigo entra no lugar */
 /*18*/
-CATS.push(["picante","Picante +18","malícia, sem baixaria"]);CATN.picante="Picante";MODES.splice(0,1,["gole","Gole","água ou refri, zero álcool"]);padrao="gole";molhado=()=>S.mode==="gole";
-aviso="Pra maiores de 18. O gole é de água ou refri: zero álcool.";
+CATS.push(["picante","Picante","malícia, sem baixaria"]);CATN.picante="Picante";MODES.splice(0,1,["gole","Gole","água ou refri, zero álcool"]);padrao="gole";molhado=()=>S.mode==="gole";
+aviso="O gole é de água ou refri: zero álcool.";
 /*fim18*/
 /* prenda com “votou em você” só sai no Apontando; com “N segundos” ganha cronômetro */
 const PRENDAS=["Imita alguém da roda até a próxima carta. O grupo escolhe quem.","Fala igual gringo pedindo pão de queijo até a próxima carta.","Faz 10 polichinelos contando em voz alta.","Canta o refrão de uma música que o grupo escolher.","Elogia cada pessoa da roda sem rir. Riu, começa de novo.","Fica de pé até a próxima carta.","Conta o maior mico da sua vida, sem pular a pior parte.","Se declara pro objeto mais perto, nível último capítulo de novela.","Imita uma galinha botando um ovo quadrado.","Só pode falar cantando até a próxima carta.","Narra a próxima carta igual gol em final de Copa.","Dança 15 segundos sem música.","Fica 30 segundos sem rir enquanto a roda tenta de tudo.","Mostra o último emoji que usou e explica por quê.","Confirma ou desmente a carta, com detalhes.","Escolhe alguém pra pagar a próxima prenda junto com você.","Fala de você mesmo na terceira pessoa até a próxima carta.","Faz uma pose de estátua por 20 segundos.","Conta uma qualidade e um defeito de quem votou em você.","Deixa a roda escolher seu apelido até o fim do jogo.",
