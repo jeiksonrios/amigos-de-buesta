@@ -13,6 +13,8 @@ Esta é a versão com palavrão e também o original de onde sai a limpa (`..\De
 ## O que tem
 - 3 a 16 pessoas. Tocar no rosto abre o editor: pele, cabelo, cor do cabelo, barba, cor da barba, detalhes, roupa, cor da roupa, nome e sorteio. São 45 cabelos, 14 cores de cabelo e barba (3 com duas tintas), 23 barbas, 20 roupas e 17 cores de roupa.
 - Detalhes: óculos, boné/chapéu/tiara, fone, brinco, pescoço e nariz, um de cada e todos juntos se quiser. Chapéu esconde o topo do cabelo e deixa aparecer o que sobra embaixo.
+- Galera salva (só nesta versão): todo mundo que entra na roda fica guardado no aparelho. Saiu da roda, volta pelo botão "Galera salva" ou digitando o nome. Zerar a partida não apaga ninguém.
+- Cara por link (só nesta versão): cada um monta a sua no próprio celular, toca em "Mandar essa cara" e quem abre o link recebe a pessoa na galera salva. Sem servidor: a cara vai inteira no link.
 - Bonecos vivos: olham uns para os outros com desconfiança, disfarçam quando são encarados, fazem careta e reagem ao veredito. A expressão não é escolhida, o jogo troca sozinho (27 caras).
 - Votação escolhida em cima de cada carta; a carta seguinte continua no modo da última. Não aparece no início, nas regras nem no menu:
   - **Secreto**: passa o aparelho; a vez abre sozinha em 3 s, então é um toque por pessoa. Empate vai para o desempate (todo mundo aponta, roleta ou pagam todos). O resultado mostra só quem levou: nenhum voto aparece, nem nos títulos do final. Antes do primeiro voto dá para voltar à carta.
@@ -28,6 +30,7 @@ Esta é a versão com palavrão e também o original de onde sai a limpa (`..\De
 ## Para quem mexer no código
 - Trechos só da versão adulta ficam entre `/*18*/` e `/*fim18*/`. O `montar.js` da versão limpa (`..\Dedo-Duro-Marca`) apaga esses trechos.
 - `CARAS` tem as expressões, `feicao()` desenha só olho, boca e extras, `muda()` troca a cara de um boneco na tela e `vive()` decide quem olha para quem. É só desenho: não lê voto nem placar. Com "reduzir movimento" ligado no aparelho, fica parado.
+- Galera: chave `buesta-galera` (nome e visual, uma ficha por nome), separada da partida. O link é `#cara=nome.números`, na ordem de `CAMPOS`; `leCara()` confere cada número. Campo novo no visual muda a ordem e quebra link antigo: acrescentar só no fim.
 - Visual de cada pessoa: formato `v:2`, explicado em cima de `full()`, que converte os dois formatos antigos. Cabelo novo entra no fim de `HAIR` e precisa de uma letra em `TIPO` (o que sobra sob o chapéu), um número em `PONTA` (onde começa a ponta colorida) e lugar em `QTD.h`. Chapéu que tampa o cabelo entra em `TAPA`.
 - Detalhe de rosto só no nariz: bochecha e testa somem debaixo de barba e franja.
 - Pele quase preta (`SK[9]`) só nesta versão; `clareia()` troca o contorno para barba, cabelo e boca aparecerem.
