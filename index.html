@@ -758,7 +758,7 @@ function next(){
  }
  draw();fx.flip();
 }
-function finish(){ir("fim");S.on=false;S.ult=JSON.parse(JSON.stringify({pl:S.pl,st:S.st,j:S.j,hist:S.hist}));party();tone("fim");buzz([80,60,80,60,300])}
+function finish(){/*18*/if(S.j>=10)marca("partida");/*fim18*/ir("fim");S.on=false;S.ult=JSON.parse(JSON.stringify({pl:S.pl,st:S.st,j:S.j,hist:S.hist}));party();tone("fim");buzz([80,60,80,60,300])}
 function newGame(){S.j=0;S.st={};S.hist=[];S.lei=null;S.gap=0;S.bag=[];next()}
 function conta(){const n={};S.votes.forEach(([,v])=>n[v]=(n[v]||0)+1);return n}
 function apura(){
@@ -835,7 +835,14 @@ function retoma(){
 }
 const quemVota=()=>S.pl.find(p=>!S.votes.some(v=>v[0]===p.id));
 
-/* ---------- telas ---------- */
+/*18*/
+/* contador anônimo: cada aparelho conta uma vez por item; sem internet ou sem endereço, fica pendente e tenta na próxima abertura */
+const CONTADOR="";
+const nota=(k,v)=>{try{return v?localStorage.setItem(k,v):localStorage.getItem(k)}catch(e){}};
+function envia(){if(CONTADOR)for(const e of["abriu","partida"])if(nota("buesta-"+e)==="1"){nota("buesta-"+e,"2");fetch(CONTADOR+"/api/conta/"+e,{method:"POST",keepalive:true}).then(r=>{if(!r.ok)throw 0}).catch(()=>nota("buesta-"+e,"1"))}}
+const marca=e=>{if(!nota("buesta-"+e))nota("buesta-"+e,"1");envia()};
+addEventListener("online",envia);
+/*fim18*//* ---------- telas ---------- */
 const pr=b=>`aria-pressed="${!!b}"`;
 const seg=(a,cur,its)=>`<div class="seg">${its.map(i=>`<button data-a="${a}" data-v="${i[0]}" ${pr(String(cur)===String(i[0]))}>${i[1]}${i[2]?`<small>${i[2]}</small>`:""}</button>`).join("")}</div>`;
 const modo=()=>`<div class="modo" role="group" aria-label="Como a roda vota nesta carta">${[["secreta","Secreto"],["aberta","Apontando"]].map(m=>`<button data-a="vote" data-v="${m[0]}" ${pr(S.vote===m[0])}>${ICO[m[0]]}<b>${TX(m[1])}</b></button>`).join("")}</div>`;
@@ -1269,7 +1276,7 @@ try{arruma()}catch(e){S=Object.assign(def(),{pl:S.pl.filter(p=>p?.l&&p.id!=null)
 /*18*/S.pl.forEach(p=>{if(!acha(p.n))guarda(p.n,full(p.l))});leCara();
 addEventListener("hashchange",()=>{if(location.hash.startsWith("#cara=")){leCara();render()}});
 addEventListener("storage",e=>{if(document.hidden&&(e.key===KEY||e.key===GKEY))location.reload()});/*fim18*/
-render();
+render();/*18*/marca("abriu");/*fim18*/
 if("serviceWorker"in navigator&&(location.protocol==="https:"||location.search==="?sw"))navigator.serviceWorker.register("sw.js").catch(()=>{});
 }
 </script>
