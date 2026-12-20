@@ -71,7 +71,7 @@ form .ok{background:var(--wall);color:var(--ink);font:400 19px var(--disp);min-w
 .novo{position:relative;flex:none;width:54px;height:50px;min-height:0;padding:0;overflow:hidden;background:var(--wall);border:3px solid var(--pn2)}
 .novo>svg{width:46px;margin:1px auto 0}.novo .lap{width:18px;height:18px;right:0;top:0;border-width:0 0 0 2px;border-radius:0 0 0 8px}.novo .lap svg{width:10px}
 /* escolha da votação */
-.modo{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.modo{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px}
 .modo button{display:flex;align-items:center;gap:8px;text-align:left;background:var(--pn);border:3px solid var(--pn2);padding:6px 8px;min-height:64px;color:var(--soft)}
 .modo svg{width:46px;flex:none;opacity:.6}
 .modo b{display:block;font:400 19px/1.05 var(--disp)}.modo small{display:block;font:700 13px/1.15 Nunito,system-ui,sans-serif;margin-top:2px}
@@ -259,7 +259,8 @@ svg[data-f]{transform-origin:50% 100%}
 
 /* tela baixa em pé */
 @media(max-height:700px) and (orientation:portrait){.home .lead{font-size:14px;margin-top:6px}.go{min-height:54px;font-size:22px}.modo button{min-height:58px}.modo svg{width:38px}.home .ctl{gap:8px}.pena{font-size:19px;padding-block:8px}.col{padding-block:max(8px,var(--st)) max(7px,var(--sb));gap:8px}.front{padding:10px 14px 8px}.ask{font-size:15.5px;margin-top:3px}.mini{font-size:16.5px;padding-block:6px}}
-@media(max-width:340px){.home .lead{display:none}.home .ctl{gap:6px}.modo small{display:none}.modo button{min-height:48px!important}.top button{min-width:0;padding-inline:10px}.modo svg{width:28px}.modo button{gap:5px;padding-inline:5px}.modo small{font-size:12px}.sec button{font-size:13.5px}.tit{font-size:18px}.duo button{font-size:13.5px;padding-inline:5px}.novo{width:46px}form .ok{min-width:66px;padding-inline:8px}}
+@media(max-width:375px){.modo b{font-size:17px}}
+@media(max-width:340px){.modo b{font-size:15.5px}.home .lead{display:none}.home .ctl{gap:6px}.modo small{display:none}.modo button{min-height:48px!important}.top button{min-width:0;padding-inline:10px}.modo svg{width:28px}.modo button{gap:5px;padding-inline:5px}.modo small{font-size:12px}.sec button{font-size:13.5px}.tit{font-size:18px}.duo button{font-size:13.5px;padding-inline:5px}.novo{width:46px}form .ok{min-width:66px;padding-inline:8px}}
 @media(max-height:580px) and (orientation:portrait){.kind,.leg,.vs .tag,.m-card .esp span{display:none}.ask{margin-top:2px;font-size:14px}.esp{font-size:12.5px;margin-top:0}.esp b{font-size:14px;padding:2px 8px}.vs{margin-top:2px}.vs .sus{width:9.5vh}.hd{gap:5px}.res .sus{width:calc(var(--w)*.85)}.deck{min-height:100px;margin:3px 4px 4px}.front{padding:5px 12px 4px}.esp b{font-size:13px;padding:1px 7px;border-width:2px}.m-card .tit{font-size:16px}}
 /* celular deitado: duas colunas */
 @media(orientation:landscape) and (max-height:599px){
@@ -319,12 +320,25 @@ svg[data-f]{transform-origin:50% 100%}
 <div id="cd" hidden></div>
 <script>
 {
-/* Textos da tela em português. TX() troca pela versão mais debochada, que só existe na versão adulta. */
+/* Textos da tela em português. TX() troca pela versão debochada, com umas palavras em portunhol, que só existe na versão adulta. */
 let NOME="Dedo-Duro",TITULO="<h1>Dedo-Duro</h1>";const ES={},TX=s=>ES[s]??s;
 /*18*/
 NOME="Amigo de Buesta";TITULO=`<h1 class="dois"><small>Amigo de</small>Buesta</h1>`;
 Object.assign(ES,{"Vacilou":"Se fodió",
  "Deu empate, que fase!":"¡Empató esta buesta!",
+ "Piorou":"Que fueda!",
+ "Começar":"Comienzar",
+ "Bora começar":"Bora comienzar",
+ "Voltar":"Vueltar",
+ "Voltar pra treta":"Vueltar pra treta",
+ "Cabelo":"Cabuelo",
+ "Cor cabelo":"Cor cabuelo",
+ "Roupa":"Ruepa",
+ "Cor roupa":"Cor ruepa",
+ "Pronto":"Pruento",
+ "Placar":"Placuar",
+ "Placar final":"Placuar final",
+ "Secreto":"Secrueto",
  "Toca em quem levou mais dedo":"Toca em quem levou mais dedada",
  "Sai a carta, a galera aponta o vacilão. Levou mais dedo, paga.":"Sai a carta, a galera aponta o vacilão. Levou mais dedada, se lascou.",
  "Castigo do vacilão":"Castigo de quem se lascar",

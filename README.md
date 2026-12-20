@@ -1,7 +1,7 @@
 # Amigo de Buesta (antes Dedo-Duro)
 
 Jogo de festa em roda, com um aparelho só: sai a carta, a roda aponta quem é mais capaz daquilo, o mais votado paga.
-Versão 3 (19/12/2026), tema delegacia. Revisão de 53 erros aplicada. Publicada; o cache do site é o `dedo-duro-v6`.
+Versão 3 (19/12/2026), tema delegacia. Revisão de 53 erros aplicada. Publicada; o cache do site é o `dedo-duro-v7`.
 Site: https://jeiksonrios.github.io/dedo-duro/ · repositório `jeiksonrios/dedo-duro`.
 
 ## Arquivos
@@ -27,7 +27,7 @@ Site: https://jeiksonrios.github.io/dedo-duro/ · repositório `jeiksonrios/dedo
 - Trechos só da versão adulta ficam entre `/*18*/` e `/*fim18*/`. O `montar.js` da versão limpa (`..\Dedo-Duro-Marca`) apaga esses trechos.
 - `CARAS` tem as expressões, `feicao()` desenha só olho, boca e extras, `muda()` troca a cara de um boneco na tela e `vive()` decide quem olha para quem. É só desenho: não lê voto nem placar. Com "reduzir movimento" ligado no aparelho, fica parado.
 - Nome (19/12/2026): Amigo de Buesta só aqui. Pasta, repositório, endereço e dados salvos continuam `dedo-duro` para não quebrar quem já instalou; a versão de vender segue Dedo-Duro.
-- Tom dos textos: português do Brasil, gíria leve e engraçada, sem termo formal. De portunhol só o nome, "Se fodió" e "Empató esta buesta".
+- Tom dos textos: português do Brasil, gíria leve e engraçada, sem termo formal. Portunhol só nas palavras que o Jeikson escolheu: Se fodió, Empató esta buesta, Que fueda, Comienzar, Vueltar, Cabuelo, Ruepa, Pruento, Placuar, Secrueto. O resto em português; palavra nova só com OK dele.
 - `TX("texto")` troca o português limpo pela versão debochada, que fica na lista `ES`, entre as marcas 18. A versão de vender perde a lista e mostra o português limpo.
 - `mede()` calcula o tamanho dos rostos, dos nomes e da letra da carta em cada tela.
 - Os pontos de cada caso passam por `soma()`, que registra no `log`; é isso que o Corrigir desfaz.
