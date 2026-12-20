@@ -1,7 +1,7 @@
 # Amigo de Buesta (antes Dedo-Duro)
 
 Jogo de festa em roda, com um aparelho só: sai a carta, a roda aponta quem é mais capaz daquilo, o mais votado paga.
-Versão 3 (19/12/2026), tema delegacia. Revisão de 53 erros aplicada. Publicada; o cache do site é o `amigos-de-buesta-v1`.
+Versão 3 (19/12/2026), tema delegacia. Revisão de 53 erros aplicada. Publicada; o cache do site é o `amigos-de-buesta-v2`.
 Site: https://jeiksonrios.github.io/amigos-de-buesta/ · repositório `jeiksonrios/amigos-de-buesta` (separado do Dedo-Duro em 20/12/2026).
 Esta é a versão com palavrão e também o original de onde sai a limpa (`..\Dedo-Duro`, gerada por `..\Dedo-Duro-Marca\montar.js`).
 
@@ -36,7 +36,7 @@ Esta é a versão com palavrão e também o original de onde sai a limpa (`..\De
 - Pele quase preta (`SK[9]`) só nesta versão; `clareia()` troca o contorno para barba, cabelo e boca aparecerem.
 - Nome: Amigo de Buesta só aqui. Os dados salvos continuam na chave `dedo-duro-v2`, para ninguém perder a partida na mudança de endereço. O cache precisa começar com `amigos-de-buesta-`, porque os dois jogos dividem o mesmo domínio e um apagaria o do outro.
 - Sem aviso de maior de 18 nas duas versões e sem o aviso do gole nesta (decisão do Jeikson, 20/12/2026).
-- Tom dos textos: português do Brasil, gíria leve e engraçada, sem termo formal. Portunhol só nas palavras que o Jeikson escolheu: Se fodió, Empató esta buesta, Que fueda (sem uso desde que o migué saiu), Comienzar, Vueltar, Cabuelo, Ruepa, Pruento, Placuar, Secrueto. O resto em português; palavra nova só com OK dele.
+- Tom dos textos: português do Brasil, gíria leve e engraçada, sem termo formal. Portunhol só nas palavras que o Jeikson escolheu: Se fodió, Empató esta buesta, Que fueda (sem uso desde que o migué saiu), Comienzar, Vueltar, Cabuelo, Ruepa, Pruento, Placuar, Secrueto, Buera (no lugar de "bora", em todo texto). O resto em português; palavra nova só com OK dele.
 - `TX("texto")` troca o português limpo pela versão debochada, que fica na lista `ES`. A lista familiar (com portunhol) vale nas duas versões; entre as marcas 18 ficam só as trocas com palavra feia, que a versão de vender não leva.
 - Cela do veredito: `.grade` fica sempre na frente das pessoas. `mede()` põe uma barra de cada lado de cada rosto, e `maos()` desenha as mãos segurando.
 - `mede()` calcula o tamanho dos rostos, dos nomes e da letra da carta em cada tela.
