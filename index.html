@@ -182,15 +182,18 @@ svg[data-f]{transform-origin:50% 100%}
 /* veredito */
 .res{flex:1;display:flex;flex-direction:column;align-items:center;border-radius:26px;border:5px solid var(--ink);padding:9px 10px 0;text-align:center}
 .res .lab{position:relative;z-index:2;background:var(--wall);border-radius:9px;padding:3px 10px;font:400 19px/1.1 var(--disp)}
-.res .line{margin-top:auto;padding-top:4px;width:100%;gap:4px 6px}.res .sus{width:var(--w)}
+.res .line{margin-top:auto;padding-top:4px;width:100%;gap:4px 6px}.res .sus{width:calc(var(--w)*var(--z,1))}
 .res .tag{font-size:26px}.res .var .tag{font-size:17px;border-width:2px;outline-width:2px;margin-inline:3px}
 .stamp{position:absolute;z-index:3;left:50%;bottom:54px;white-space:nowrap;font:400 clamp(30px,min(10.5vw,6.4vh),56px)/1 var(--disp);color:#d3093f;border:6px solid;border-radius:12px;padding:4px 14px;background:rgba(255,243,220,.95);transform:translate(-50%,0) rotate(-8deg);pointer-events:none;animation:st .3s .12s cubic-bezier(.3,1.5,.5,1) both}
 .stamp.cima{position:relative;left:0;bottom:0;font-size:28px;border-width:5px;margin-block:2px;transform:rotate(-3deg);animation-name:st2}
 @keyframes st{from{opacity:0;transform:translate(-50%,0) rotate(-25deg) scale(3)}}
 @keyframes st2{from{opacity:0;transform:rotate(-20deg) scale(3)}}
 @media(min-height:700px) and (orientation:portrait){.stamp:not(.cima){position:relative;left:0;bottom:0;order:1;margin:12px 0 4px;transform:rotate(-5deg);animation-name:st2}.res .line{order:2}}
-.grade{position:absolute;z-index:1;inset:0;background:linear-gradient(var(--ink),var(--ink)) 0 0/100% 8px no-repeat,linear-gradient(90deg,#6d5c69 0 4px,var(--ink) 4px 7px,transparent 7px calc(100% - 7px),var(--ink) calc(100% - 7px) calc(100% - 4px),#a493a0 0) 50% 0/max(110px,calc(var(--w,0px)*.62)) 100%;animation:cai .32s cubic-bezier(.5,0,.8,.6) both}
-.grade.tras{z-index:0}.res .line{position:relative;z-index:2}.res .line.uma{z-index:auto}
+/* grade na frente de todo mundo: mede() põe uma barra de cada lado do rosto (--gp) e uma travessa acima das cabeças (--gy) */
+.grade{--b:clamp(9px,calc(var(--gp,90px)*.17),22px);--t:calc(var(--b)*1.15);--aco:var(--ink) 0 14%,#fff 14% 30%,#c9c3d2 30% 58%,#8c8299 58% 86%,var(--ink) 86%;position:absolute;z-index:1;inset:0;pointer-events:none;overflow:hidden;animation:cai .32s cubic-bezier(.5,0,.8,.6) both}
+.grade i{position:absolute;top:0;bottom:0;width:var(--b);margin-left:calc(var(--b)/-2);background:linear-gradient(90deg,var(--aco))}
+.grade u{position:absolute;left:0;right:0;height:var(--t);background:linear-gradient(var(--aco))}
+.maos{position:absolute;z-index:2;left:0;top:0;pointer-events:none}.sus .maos{margin:0}
 @keyframes cai{from{transform:translateY(-105%)}}
 .enter .res{animation:treme .3s .28s}
 @keyframes treme{20%{transform:translateY(5px)}50%{transform:translateY(-3px)}80%{transform:translateY(2px)}}
@@ -256,7 +259,7 @@ svg[data-f]{transform-origin:50% 100%}
 /* tela baixa em pé */
 @media(max-height:700px) and (orientation:portrait){.home .lead{font-size:14px;margin-top:6px}.go{min-height:54px;font-size:22px}.modo button{min-height:40px}.modo svg{width:28px}.front:has(.esp) .kind{display:none}.home .ctl{gap:8px}.pena{font-size:19px;padding-block:8px}.col{padding-block:max(8px,var(--st)) max(7px,var(--sb));gap:8px}.front{padding:10px 14px 8px}.ask{font-size:15.5px;margin-top:3px}.mini{font-size:16.5px;padding-block:6px}}
 @media(max-width:340px){.modo b{font-size:15.5px}.modo button{gap:5px;padding-inline:5px}.home .lead{display:none}.home .ctl{gap:6px}.top button{min-width:0;padding-inline:10px}.sec button{font-size:13.5px}.tit{font-size:18px}.duo button{font-size:13.5px;padding-inline:5px}.novo{width:46px}form .ok{min-width:66px;padding-inline:8px}}
-@media(max-height:580px) and (orientation:portrait){.modo button{min-height:34px}.modo svg{width:24px}.m-card .duo button{min-height:38px}.m-card .pa{gap:4px}.kind,.leg,.vs .tag,.m-card .esp span{display:none}.ask{margin-top:2px;font-size:14px}.esp{font-size:12.5px;margin-top:0}.esp b{font-size:14px;padding:2px 8px}.vs{margin-top:2px}.vs .sus{width:9.5vh}.hd{gap:5px}.res .sus{width:calc(var(--w)*.85)}.deck{min-height:100px;margin:3px 4px 4px}.front{padding:5px 12px 4px}.esp b{font-size:13px;padding:1px 7px;border-width:2px}.m-card .tit{font-size:16px}}
+@media(max-height:580px) and (orientation:portrait){.modo button{min-height:34px}.modo svg{width:24px}.m-card .duo button{min-height:38px}.m-card .pa{gap:4px}.kind,.leg,.vs .tag,.m-card .esp span{display:none}.ask{margin-top:2px;font-size:14px}.esp{font-size:12.5px;margin-top:0}.esp b{font-size:14px;padding:2px 8px}.vs{margin-top:2px}.vs .sus{width:9.5vh}.hd{gap:5px}.res .sus{width:calc(var(--w)*.85*var(--z,1))}.deck{min-height:100px;margin:3px 4px 4px}.front{padding:5px 12px 4px}.esp b{font-size:13px;padding:1px 7px;border-width:2px}.m-card .tit{font-size:16px}}
 /* celular deitado: duas colunas */
 @media(orientation:landscape) and (max-height:599px){
  .home{flex-direction:row!important}
@@ -272,7 +275,7 @@ svg[data-f]{transform-origin:50% 100%}
  .m-res .pb{justify-content:safe center}
  .pass .sus{width:min(60%,38vh)}.pass p{font-size:17px}.pass .tag{font-size:26px}
  .front{padding:10px 16px 8px}.vs .sus{width:min(24%,20vh)}.deck{margin:4px 4px 6px}
- .stamp{bottom:46px;font-size:34px}.res .sus{width:calc(var(--w)*1.7)}.fim .ft{flex-direction:row}.fim .ft>*{flex:1}.fim .ft .go{margin:0}
+ .stamp{bottom:46px;font-size:34px}.res .sus{width:calc(var(--w)*1.7*var(--z,1))}.fim .ft{flex-direction:row}.fim .ft>*{flex:1}.fim .ft .go{margin:0}
  .pena{font-size:19px;padding:8px 12px}.tit{font-size:18px}
  .poster{width:100%;max-width:430px;margin-inline:auto}.poster h2{font-size:44px}.aw{grid-template-columns:1fr 1fr}
  .som{align-items:center}.jan{max-width:680px;border-radius:22px;border-bottom:4px solid var(--pn2);gap:9px;padding-block:12px}
@@ -552,7 +555,9 @@ aberta:hand};
 /* ---------- regras ---------- */
 const P=id=>S.pl.find(p=>p.id===id);
 const pc=p=>`--pc:${p.l.c===PRETO?"#756d82":cor(p.l)}`;
-const sus=(p,m)=>`<div class="sus">${face(p.l,m)}<span class="tag" data-n="${esc(p.n)}">${esc(p.n)}</span></div>`;
+/* mãos agarradas nas duas barras da cela */
+const maos=l=>`<svg class="maos" viewBox="0 -6 120 156" aria-hidden="true">${[29.5,90.5].map(x=>`<g transform="translate(${x} 119)"><path d="M-8 6H8L11 34H-11Z" fill="${cor(l)}" ${o3}/><rect x="-9" y="-10" width="18" height="20" rx="7" fill="${SK[l.s]||SK[0]}" ${o3}/><path d="M-8-3.500H7M-8 3H7" stroke="#1b0714" stroke-width="2.4" stroke-linecap="round"/></g>`).join("")}</svg>`;
+const sus=(p,m,x="")=>`<div class="sus">${face(p.l,m)}${x}<span class="tag" data-n="${esc(p.n)}">${esc(p.n)}</span></div>`;
 const junta=a=>a.length<2?a.join(""):a.slice(0,-1).join(", ")+" e "+a[a.length-1];
 const vz=n=>n+(n>1?" vezes":" vez"),pts=n=>n+(n===1?" ponto":" pontos");
 const list=c=>c==="roda"?S.own:CARDS[c]||[];
@@ -725,9 +730,9 @@ vote(){const me=quemVota();return quadro("vote",mini(),`<h2 class="tit">${esc(me
 tie(){const a=S.tie.map(P);return quadro("tie",`${mini()}<div class="pena">${TX("Deu empate, que fase!")}<small>Agora é na cara dura: no 3, todo mundo aponta só entre ${a.length>2?"eles":"os dois"}. Toca em quem levou.</small></div>`,rostos(a,"dt","s"),duplo([bt("dsort",TX("Joga na roleta")),bt("dtodos",TX("Todos pagam")),bt("cont","3, 2, 1")]))},
 res(){const r=S.res,W=r.win.map(P).filter(Boolean),n=W.length;
  if(spin)return quadro("pass",`<div class="wall pass" data-skip="1"><p>${TX("E quem vacilou foi…")}</p><div id="stage" style="width:100%;display:grid;place-items:center"></div></div>`,"",`<p class="hint" style="text-align:center;padding:10px">Toca pra ver logo.</p>`);
- const w=n<2?`min(62%,${innerHeight>760&&innerHeight>innerWidth?30:25}vh,420px)`:n<3?"min(42%,21vh,300px)":n<5?`min(${n<4?31:23}%,17vh,190px)`:n<7?"min(30%,12.5vh,150px)":n<13?"min(18%,8vh,120px)":"min(18%,6vh,110px)",[txt,sub]=castigo(r),seg=r.m==="prenda"&&+(r.pr.map(i=>PRENDAS[i].match(/(\d+) segundos/)?.[1]).find(Boolean)||0);
+ const w=n<2?`min(62%,${innerHeight>760&&innerHeight>innerWidth?30:25}vh,420px)`:n<3?"min(46%,21vh,300px)":n<5?`min(${n<4?31:23}%,17vh,190px)`:n<7?"min(30%,12.5vh,150px)":n<13?"min(18%,8vh,120px)":"min(18%,6vh,110px)",[txt,sub]=castigo(r),seg=r.m==="prenda"&&+(r.pr.map(i=>PRENDAS[i].match(/(\d+) segundos/)?.[1]).find(Boolean)||0);
  const del=S.esp?.t==="delacao"&&r.v&&r.junto==null&&S.pl.length>n;
- return quadro("res",`<section class="wall res" style="--w:${w}" aria-live="polite">${n>1?`<span class="stamp cima">${TX("Cúmplices")}</span>`:`<p class="lab">${TX("Deu ruim pra:")}</p>`}<div class="line ${n>1?"var":"uma"}">${W.map(p=>sus(p,"p")).join("")}</div>${n<2?`<span class="stamp">${TX("Vacilou")}</span>`:""}<div class="grade ${n>1?"tras":""}"></div></section>`,
+ return quadro("res",`<section class="wall res" style="--w:${w}" aria-live="polite">${n>1?`<span class="stamp cima">${TX("Cúmplices")}</span>`:`<p class="lab">${TX("Deu ruim pra:")}</p>`}<div class="line ${n>1?"var":""}">${W.map(p=>sus(p,"p",maos(p.l))).join("")}</div>${n<2?`<span class="stamp">${TX("Vacilou")}</span>`:""}<div class="grade"></div></section>`,
  `<div class="pena">${txt}${sub?`<small>${esc(sub)}</small>`:""}</div>
  ${duplo([seg?`<button class="rel" data-ck="pr" data-a="tempo" data-v="${seg}"><i></i><span>${TX("Contar")} ${seg}&nbsp;s</span></button>`:"",r.m==="prenda"&&!r.tr?bt("troca",TX("Trocar prenda")):"",r.v?bt("corrige",TX("Corrigir")):""])}
  ${mini()}`,
@@ -923,6 +928,12 @@ function mede(){
   for(let k=1;k<=n;k++){const r=Math.ceil(n/k);for(const nt of[tab?46:45,tab?38:33]){const a=Math.min((L-(k-1)*4)/k-1,((H-(r-1)*8)/r-nt)/1.17,230);if(a>(r<rz?z*.85:z)&&(nt>40||a<84)){z=a;rz=r}}}
   const min=innerHeight<600?54:innerWidth<340?62:66;if(z<min)z=(L-4*(Math.floor(L/min)-1))/Math.floor(L/min)-1;
   ln.style.setProperty("--hw",Math.floor(z)+"px");ln.classList.toggle("mil",z<(tab?110:84));
+ }
+ const gr=$(".grade"),um=$(".res .sus");if(gr&&um){
+  const pa=gr.parentElement,li=um.parentElement;pa.style.setProperty("--z",1);for(let z=1;z>.4&&li.offsetTop+li.offsetHeight>pa.clientHeight+1;)pa.style.setProperty("--z",z*=.93);
+  const w=gr.clientWidth,gp=(um.offsetWidth+6)/2,ln=um.parentElement,y=um.offsetTop+ln.offsetTop*(um.offsetParent===ln),b=[];
+  for(let x=gp/2;x<w/2+gp/2;x+=gp)b.push(w/2-x,w/2+x);
+  gr.style.setProperty("--gp",gp+"px");gr.innerHTML=b.map(x=>`<i style="left:${x}px"></i>`).join("")+`<u style="top:0"></u>${y>90?`<u style="top:${y-14}px"></u>`:""}<u style="bottom:0"></u>`;
  }
  nomes();
  const q=$(".q");if(q){
