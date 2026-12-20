@@ -11,7 +11,8 @@ Esta é a versão com palavrão e também o original de onde sai a limpa (`..\De
 - `icone.svg` e `gerar_icones.py`: refaz os ícones a partir de `icone.svg`.
 
 ## O que tem
-- 3 a 16 pessoas. Tocar no rosto abre o editor: pele, cabelo, cor do cabelo, barba, óculos, detalhe, roupa, cor da roupa, nome e sorteio. São 30 cabelos, 13 barbas e 17 cores de roupa.
+- 3 a 16 pessoas. Tocar no rosto abre o editor: pele, cabelo, cor do cabelo, barba, cor da barba, detalhes, roupa, cor da roupa, nome e sorteio. São 45 cabelos, 14 cores de cabelo e barba (3 com duas tintas), 23 barbas, 20 roupas e 17 cores de roupa.
+- Detalhes: óculos, boné/chapéu/tiara, fone, brinco, pescoço e nariz, um de cada e todos juntos se quiser. Chapéu esconde o topo do cabelo e deixa aparecer o que sobra embaixo.
 - Bonecos vivos: olham uns para os outros com desconfiança, disfarçam quando são encarados, fazem careta e reagem ao veredito. A expressão não é escolhida, o jogo troca sozinho (27 caras).
 - Votação escolhida em cima de cada carta; a carta seguinte continua no modo da última. Não aparece no início, nas regras nem no menu:
   - **Secreto**: passa o aparelho; a vez abre sozinha em 3 s, então é um toque por pessoa. Empate vai para o desempate (todo mundo aponta, roleta ou pagam todos). O resultado mostra só quem levou: nenhum voto aparece, nem nos títulos do final. Antes do primeiro voto dá para voltar à carta.
@@ -27,8 +28,11 @@ Esta é a versão com palavrão e também o original de onde sai a limpa (`..\De
 ## Para quem mexer no código
 - Trechos só da versão adulta ficam entre `/*18*/` e `/*fim18*/`. O `montar.js` da versão limpa (`..\Dedo-Duro-Marca`) apaga esses trechos.
 - `CARAS` tem as expressões, `feicao()` desenha só olho, boca e extras, `muda()` troca a cara de um boneco na tela e `vive()` decide quem olha para quem. É só desenho: não lê voto nem placar. Com "reduzir movimento" ligado no aparelho, fica parado.
+- Visual de cada pessoa: formato `v:2`, explicado em cima de `full()`, que converte os dois formatos antigos. Cabelo novo entra no fim de `HAIR` e precisa de uma letra em `TIPO` (o que sobra sob o chapéu), um número em `PONTA` (onde começa a ponta colorida) e lugar em `QTD.h`. Chapéu que tampa o cabelo entra em `TAPA`.
+- Detalhe de rosto só no nariz: bochecha e testa somem debaixo de barba e franja.
+- Pele quase preta (`SK[9]`) só nesta versão; `clareia()` troca o contorno para barba, cabelo e boca aparecerem.
 - Nome: Amigo de Buesta só aqui. Os dados salvos continuam na chave `dedo-duro-v2`, para ninguém perder a partida na mudança de endereço. O cache precisa começar com `amigos-de-buesta-`, porque os dois jogos dividem o mesmo domínio e um apagaria o do outro.
-- Sem aviso de maior de 18 nas duas versões (decisão do Jeikson, 20/12/2026).
+- Sem aviso de maior de 18 nas duas versões e sem o aviso do gole nesta (decisão do Jeikson, 20/12/2026).
 - Tom dos textos: português do Brasil, gíria leve e engraçada, sem termo formal. Portunhol só nas palavras que o Jeikson escolheu: Se fodió, Empató esta buesta, Que fueda (sem uso desde que o migué saiu), Comienzar, Vueltar, Cabuelo, Ruepa, Pruento, Placuar, Secrueto. O resto em português; palavra nova só com OK dele.
 - `TX("texto")` troca o português limpo pela versão debochada, que fica na lista `ES`. A lista familiar (com portunhol) vale nas duas versões; entre as marcas 18 ficam só as trocas com palavra feia, que a versão de vender não leva.
 - Cela do veredito: `.grade` fica sempre na frente das pessoas. `mede()` põe uma barra de cada lado de cada rosto, e `maos()` desenha as mãos segurando.
