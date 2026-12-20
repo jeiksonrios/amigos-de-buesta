@@ -837,7 +837,7 @@ const quemVota=()=>S.pl.find(p=>!S.votes.some(v=>v[0]===p.id));
 
 /*18*/
 /* contador anônimo: cada aparelho conta uma vez por item; sem internet ou sem endereço, fica pendente e tenta na próxima abertura */
-const CONTADOR="";
+const CONTADOR="https://amigo-de-buesta.pages.dev";
 const nota=(k,v)=>{try{return v?localStorage.setItem(k,v):localStorage.getItem(k)}catch(e){}};
 function envia(){if(CONTADOR)for(const e of["abriu","partida"])if(nota("buesta-"+e)==="1"){nota("buesta-"+e,"2");fetch(CONTADOR+"/api/conta/"+e,{method:"POST",keepalive:true}).then(r=>{if(!r.ok)throw 0}).catch(()=>nota("buesta-"+e,"1"))}}
 const marca=e=>{if(!nota("buesta-"+e))nota("buesta-"+e,"1");envia()};
