@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#25061a">
 <title>Amigo de Buesta</title>
-<meta name="claude:search" content="Amigo de Buesta é um jogo de cartas de festa para jogar em roda com um celular só. Cada amigo vira um suspeito desenhado numa parede de delegacia; a cada carta a roda vota em quem é mais capaz daquilo e o culpado paga um gole ou uma prenda. Tem mais de 250 cartas, casos especiais, cartas escritas pela roda e um cartaz de procurado no final. Lembra jogos de votação tipo quem é mais provável.">
+<meta name="claude:search" content="Amigo de Buesta é um jogo de cartas de festa para jogar em roda com um celular só. Cada amigo vira um suspeito desenhado numa parede de delegacia; a cada carta a roda vota em quem é mais capaz daquilo e o culpado paga um gole de água ou refri, sem álcool. Tem mais de 250 cartas, casos especiais, cartas escritas pela roda e um cartaz de procurado no final. Lembra jogos de votação tipo quem é mais provável.">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icone-192.png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
@@ -70,11 +70,10 @@ input::placeholder{color:#c38ba5;font-size:16px}
 form .ok{background:var(--wall);color:var(--ink);font:400 19px var(--disp);min-width:84px}
 .novo{position:relative;flex:none;width:54px;height:50px;min-height:0;padding:0;overflow:hidden;background:var(--wall);border:3px solid var(--pn2)}
 .novo>svg{width:46px;margin:1px auto 0}.novo .lap{width:18px;height:18px;right:0;top:0;border-width:0 0 0 2px;border-radius:0 0 0 8px}.novo .lap svg{width:10px}
-/* escolha da votação */
-.modo{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px}
-.modo button{display:flex;align-items:center;gap:8px;text-align:left;background:var(--pn);border:3px solid var(--pn2);padding:6px 8px;min-height:64px;color:var(--soft)}
-.modo svg{width:46px;flex:none;opacity:.6}
-.modo b{display:block;font:400 19px/1.05 var(--disp)}.modo small{display:block;font:700 13px/1.15 Nunito,system-ui,sans-serif;margin-top:2px}
+/* escolha da votação, em cima da carta */
+.modo{flex:none;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px}
+.modo button{display:flex;align-items:center;justify-content:center;gap:8px;background:var(--pn);border:3px solid var(--pn2);padding:2px 8px;min-height:44px;color:var(--soft)}
+.modo svg{width:32px;flex:none;opacity:.6}.modo b{font:400 18px/1.05 var(--disp)}
 .modo [aria-pressed=true]{background:var(--wall);color:var(--ink);border-color:#fff}.modo [aria-pressed=true] svg{opacity:1}
 .sec{display:flex;gap:8px}
 .sec button{flex:1;min-height:44px;font-size:15px;background:var(--pn);padding:5px 8px}
@@ -192,15 +191,12 @@ svg[data-f]{transform-origin:50% 100%}
 @media(min-height:700px) and (orientation:portrait){.stamp:not(.cima){position:relative;left:0;bottom:0;order:1;margin:12px 0 4px;transform:rotate(-5deg);animation-name:st2}.res .line{order:2}}
 .grade{position:absolute;z-index:1;inset:0;background:linear-gradient(var(--ink),var(--ink)) 0 0/100% 8px no-repeat,linear-gradient(90deg,#6d5c69 0 4px,var(--ink) 4px 7px,transparent 7px calc(100% - 7px),var(--ink) calc(100% - 7px) calc(100% - 4px),#a493a0 0) 50% 0/max(110px,calc(var(--w,0px)*.62)) 100%;animation:cai .32s cubic-bezier(.5,0,.8,.6) both}
 .grade.tras{z-index:0}.res .line{position:relative;z-index:2}.res .line.uma{z-index:auto}
-.solta .grade{animation:sobe .5s ease-in both}
-@keyframes cai{from{transform:translateY(-105%)}}@keyframes sobe{to{transform:translateY(-105%)}}
+@keyframes cai{from{transform:translateY(-105%)}}
 .enter .res{animation:treme .3s .28s}
 @keyframes treme{20%{transform:translateY(5px)}50%{transform:translateY(-3px)}80%{transform:translateY(2px)}}
 .pena{background:var(--paper);color:var(--ink);border-radius:18px;padding:10px 14px;font:400 21px/1.16 var(--disp);text-align:center}
 .pena small{display:block;font:700 14px/1.3 Nunito,system-ui,sans-serif;margin-top:3px}
 .pena hr{border:0;border-top:3px dashed rgba(27,7,20,.35);margin:6px 0}
-.colou{background:var(--wall);color:var(--ink);border-radius:18px;padding:8px 10px 10px;text-align:center}
-.colou .duo{margin-top:6px}.colou button{background:var(--ink);color:#fff}
 .bars{display:grid;gap:7px}
 .bar{display:grid;grid-template-columns:40px minmax(0,1fr) 1.8em;gap:10px;align-items:center;font-weight:900}
 .bar svg{width:40px;align-self:end}
@@ -258,10 +254,9 @@ svg[data-f]{transform-origin:50% 100%}
 #conf{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:7}
 
 /* tela baixa em pé */
-@media(max-height:700px) and (orientation:portrait){.home .lead{font-size:14px;margin-top:6px}.go{min-height:54px;font-size:22px}.modo button{min-height:58px}.modo svg{width:38px}.home .ctl{gap:8px}.pena{font-size:19px;padding-block:8px}.col{padding-block:max(8px,var(--st)) max(7px,var(--sb));gap:8px}.front{padding:10px 14px 8px}.ask{font-size:15.5px;margin-top:3px}.mini{font-size:16.5px;padding-block:6px}}
-@media(max-width:375px){.modo b{font-size:17px}}
-@media(max-width:340px){.modo b{font-size:15.5px}.home .lead{display:none}.home .ctl{gap:6px}.modo small{display:none}.modo button{min-height:48px!important}.top button{min-width:0;padding-inline:10px}.modo svg{width:28px}.modo button{gap:5px;padding-inline:5px}.modo small{font-size:12px}.sec button{font-size:13.5px}.tit{font-size:18px}.duo button{font-size:13.5px;padding-inline:5px}.novo{width:46px}form .ok{min-width:66px;padding-inline:8px}}
-@media(max-height:580px) and (orientation:portrait){.kind,.leg,.vs .tag,.m-card .esp span{display:none}.ask{margin-top:2px;font-size:14px}.esp{font-size:12.5px;margin-top:0}.esp b{font-size:14px;padding:2px 8px}.vs{margin-top:2px}.vs .sus{width:9.5vh}.hd{gap:5px}.res .sus{width:calc(var(--w)*.85)}.deck{min-height:100px;margin:3px 4px 4px}.front{padding:5px 12px 4px}.esp b{font-size:13px;padding:1px 7px;border-width:2px}.m-card .tit{font-size:16px}}
+@media(max-height:700px) and (orientation:portrait){.home .lead{font-size:14px;margin-top:6px}.go{min-height:54px;font-size:22px}.modo button{min-height:40px}.modo svg{width:28px}.front:has(.esp) .kind{display:none}.home .ctl{gap:8px}.pena{font-size:19px;padding-block:8px}.col{padding-block:max(8px,var(--st)) max(7px,var(--sb));gap:8px}.front{padding:10px 14px 8px}.ask{font-size:15.5px;margin-top:3px}.mini{font-size:16.5px;padding-block:6px}}
+@media(max-width:340px){.modo b{font-size:15.5px}.modo button{gap:5px;padding-inline:5px}.home .lead{display:none}.home .ctl{gap:6px}.top button{min-width:0;padding-inline:10px}.sec button{font-size:13.5px}.tit{font-size:18px}.duo button{font-size:13.5px;padding-inline:5px}.novo{width:46px}form .ok{min-width:66px;padding-inline:8px}}
+@media(max-height:580px) and (orientation:portrait){.modo button{min-height:34px}.modo svg{width:24px}.m-card .duo button{min-height:38px}.m-card .pa{gap:4px}.kind,.leg,.vs .tag,.m-card .esp span{display:none}.ask{margin-top:2px;font-size:14px}.esp{font-size:12.5px;margin-top:0}.esp b{font-size:14px;padding:2px 8px}.vs{margin-top:2px}.vs .sus{width:9.5vh}.hd{gap:5px}.res .sus{width:calc(var(--w)*.85)}.deck{min-height:100px;margin:3px 4px 4px}.front{padding:5px 12px 4px}.esp b{font-size:13px;padding:1px 7px;border-width:2px}.m-card .tit{font-size:16px}}
 /* celular deitado: duas colunas */
 @media(orientation:landscape) and (max-height:599px){
  .home{flex-direction:row!important}
@@ -272,7 +267,8 @@ svg[data-f]{transform-origin:50% 100%}
  .play .col{max-width:1100px;display:grid;grid-template:"h h" auto "a b" minmax(0,1fr) "a f" auto/minmax(0,1fr) minmax(0,1fr);gap:7px 14px;padding-block:max(7px,var(--st)) max(6px,var(--sb))}
  .m-pass{grid-template:"h h" auto "a f" minmax(0,1fr)/minmax(0,1fr) minmax(0,1fr)!important}.m-pass .ft{align-self:center}
  .hd{grid-area:h;display:grid;grid-template-columns:auto 1fr;gap:4px 8px}.top{grid-column:1/-1}.hd:has(.lei){grid-template-columns:1fr 1.3fr}.hd:has(.lei) .top{grid-column:1}.prog{grid-column:1/-1;height:5px}.hd .lei{grid-row:1;grid-column:2}
- .top button{min-height:36px}.pa{grid-area:a}.pb{grid-area:b}.ft{grid-area:f}
+ .top button,.modo button{min-height:36px}.pa{grid-area:a}.pb{grid-area:b}.ft{grid-area:f}
+ .m-card:has(.vs) .pa{display:contents}.m-card:has(.vs) .deck{grid-area:a}.m-card:has(.vs) .modo{grid-area:b;align-self:end}
  .m-res .pb{justify-content:safe center}
  .pass .sus{width:min(60%,38vh)}.pass p{font-size:17px}.pass .tag{font-size:26px}
  .front{padding:10px 16px 8px}.vs .sus{width:min(24%,20vh)}.deck{margin:4px 4px 6px}
@@ -289,7 +285,7 @@ svg[data-f]{transform-origin:50% 100%}
  body{font-size:18px}.col{gap:14px;padding-block:max(16px,var(--st)) max(16px,var(--sb))}
  .go{min-height:72px;font-size:29px}.top button{font-size:18px;min-height:50px;min-width:104px}.top .d{font-size:24px}.duo button{font-size:18px;min-height:54px}
  .lei{font-size:17px;min-height:46px}.lei b{font-size:18px}.prog{height:10px}
- .home .lead{font-size:21px}.home .ctl{padding-inline:max(var(--g),calc(50vw - 340px));gap:13px;padding-block:18px}.modo button{min-height:96px;gap:14px;padding-inline:14px}.modo svg{width:74px}.modo b{font-size:26px}.modo small,.sec button{font-size:17px}.sec small,.leg{font-size:15px}
+ .home .lead{font-size:21px}.home .ctl{padding-inline:max(var(--g),calc(50vw - 340px));gap:13px;padding-block:18px}.modo button{min-height:56px;gap:12px}.modo svg{width:42px}.modo b{font-size:24px}.sec button{font-size:17px}.sec small,.leg{font-size:15px}
  .home .tag{font-size:22px}.mil .tag{font-size:19px}.novo{width:66px;height:60px}.novo>svg{width:56px}input{min-height:60px;font-size:21px}form .ok{font-size:24px;min-width:120px}
  .front{padding:24px 28px 16px}.kind{font-size:22px}.esp{font-size:19px;gap:6px 14px;margin-top:12px}.esp b{font-size:25px}.ask{font-size:25px;margin-top:14px}.obs{font-size:20px}.vs .tag{font-size:21px}
  .faces{gap:12px}.faces span{font-size:22px}.tit{font-size:29px}.mini{font-size:26px;padding:14px 20px}.mini small{font-size:18px}
@@ -326,11 +322,11 @@ let NOME="Dedo-Duro",TITULO="<h1>Dedo-Duro</h1>";const ES={},TX=s=>ES[s]??s;
 NOME="Amigo de Buesta";TITULO=`<h1 class="dois"><small>Amigo de</small>Buesta</h1>`;
 Object.assign(ES,{"Vacilou":"Se fodió",
  "Deu empate, que fase!":"¡Empató esta buesta!",
- "Piorou":"Que fueda!",
  "Começar":"Comienzar",
  "Bora começar":"Bora comienzar",
  "Voltar":"Vueltar",
  "Voltar pra treta":"Vueltar pra treta",
+ "Voltar pra carta":"Vueltar pra carta",
  "Cabelo":"Cabuelo",
  "Cor cabelo":"Cor cabuelo",
  "Roupa":"Ruepa",
@@ -345,7 +341,6 @@ Object.assign(ES,{"Vacilou":"Se fodió",
  "Pena dobrada":"Lascou em dobro",
  "Condenar":"Lascar",
  "E quem vacilou foi…":"E quem se lascou foi…",
- "Escapou por pouco:":"Escapou fedendo:",
  "Cúmplices":"Quadrilha",
  "Ninguém levou. Muito suspeito isso aí.":"Ninguém se lascou. Muito suspeito isso aí."});
 /*fim18*/
@@ -369,10 +364,10 @@ const CATS=[["leve","Leve","zoeira de boa"],["traira","Amigo traíra","traição
 const CATN={leve:"Leve",traira:"Amigo traíra",constr:"Vergonha",roda:"Carta da roda"};
 const MODES=[["prenda","Prenda"],["zoeira","Só zoeira"]];
 let aviso="Ninguém é obrigado a nada. Pode parar quando quiser.",padrao="prenda",molhado=()=>false;
-/* só na versão adulta: montar.js apaga tudo entre 18 e fim18 */
+/* só na versão adulta: montar.js apaga tudo entre 18 e fim18. Prenda só existe na versão de vender; aqui outro castigo entra no lugar */
 /*18*/
-CATS.push(["picante","Picante +18","malícia, sem baixaria"]);CATN.picante="Picante";MODES.unshift(["gole","Gole"]);padrao="gole";molhado=()=>S.mode==="gole";
-aviso="Pra maiores de 18. Beba com juízo, e só se quiser.";
+CATS.push(["picante","Picante +18","malícia, sem baixaria"]);CATN.picante="Picante";MODES.splice(0,1,["gole","Gole","água ou refri, zero álcool"]);padrao="gole";molhado=()=>S.mode==="gole";
+aviso="Pra maiores de 18. O gole é de água ou refri: zero álcool.";
 /*fim18*/
 /* prenda com “votou em você” só sai no Apontando; com “N segundos” ganha cronômetro */
 const PRENDAS=["Imita alguém da roda até a próxima carta. O grupo escolhe quem.","Fala igual gringo pedindo pão de queijo até a próxima carta.","Faz 10 polichinelos contando em voz alta.","Canta o refrão de uma música que o grupo escolher.","Elogia cada pessoa da roda sem rir. Riu, começa de novo.","Fica de pé até a próxima carta.","Conta o maior mico da sua vida, sem pular a pior parte.","Se declara pro objeto mais perto, nível último capítulo de novela.","Imita uma galinha botando um ovo quadrado.","Só pode falar cantando até a próxima carta.","Narra a próxima carta igual gol em final de Copa.","Dança 15 segundos sem música.","Fica 30 segundos sem rir enquanto a roda tenta de tudo.","Mostra o último emoji que usou e explica por quê.","Confirma ou desmente a carta, com detalhes.","Escolhe alguém pra pagar a próxima prenda junto com você.","Fala de você mesmo na terceira pessoa até a próxima carta.","Faz uma pose de estátua por 20 segundos.","Conta uma qualidade e um defeito de quem votou em você.","Deixa a roda escolher seu apelido até o fim do jogo.",
@@ -567,7 +562,7 @@ const shuffle=a=>{for(let i=a.length-1;i>0;i--){const j=R(i+1);[a[i],a[j]]=[a[j]
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
 const text=id=>{if(!id)return;const[c,i]=id.split(":");return list(c)?.[+i]};
 const catOf=()=>(S.cur||"leve:0").split(":")[0];
-const st=id=>S.st[id]??={pts:0,self:0,faro:0,cat:{}};
+const st=id=>S.st[id]??={pts:0,cat:{}};
 const opts=()=>S.esp?.t==="duelo"?S.pl.filter(p=>S.esp.ids.includes(p.id)):S.pl;
 /* pontos do caso ficam no registro (log): dá pra corrigir, e o placar não entrega o culpado antes da hora */
 const soma=(id,k,n=1,fora)=>{const s=st(id);if(k[0]==="@"){const c=k.slice(1);s.cat[c]=(s.cat[c]||0)+n}else s[k]=(s[k]||0)+n;if(!fora)S.log.push([id,k,n])};
@@ -616,10 +611,9 @@ function apura(){
 }
 /* win: culpados. sorteio: id em que a roleta precisa parar (sem isso, o resultado sai na hora) */
 function condena(win,sorteio){
- const x2=S.esp?.t==="dobro",n=S.vote==="secreta"?conta():{},c=catOf();S.log=[];
- for(const[a,v]of S.vote==="secreta"?S.votes:[]){if(a===v)soma(a,"self");if(win.includes(v))soma(a,"faro");soma(v,"dedo")}
+ const x2=S.esp?.t==="dobro",c=catOf();S.log=[];
  win.forEach(i=>{soma(i,"pts",x2?2:1);soma(i,"@"+c);if(x2)soma(i,"dob");if(win.length>1)soma(i,"emp");if(S.esp?.t==="duelo")soma(i,"due")});
- S.res={v:3,m:S.mode,win,n:Object.entries(n).map(([i,v])=>[+i,v]).sort((a,b)=>b[1]-a[1]),x2,uni:S.votes.length>2&&win.length===1&&n[win[0]]===S.pl.length,pr:S.mode==="prenda"?x2?[puxa(),puxa()]:[puxa()]:[],tr:0,def:0,junto:null};
+ S.res={v:3,m:S.mode,win,x2,pr:S.mode==="prenda"?x2?[puxa(),puxa()]:[puxa()]:[],tr:0,junto:null};
  S.hist.push({w:win,c});S.j++;S.done=true;ir("res");
  if(sorteio!=null&&!matchMedia("(prefers-reduced-motion:reduce)").matches)roll(sorteio);else{tone("stamp");buzz([60,40,220])}
 }
@@ -627,13 +621,10 @@ function condena(win,sorteio){
 function castigo(r){
  if(!r.v)return[esc(r.txt),r.sub];
  const many=r.win.length+(r.junto?1:0)>1,sub=[];
- if(r.def===2)return["A galera caiu no migué: sem castigo e sem ponto.",""];
  if(r.junto)sub.push(`${P(r.junto)?.n||"Mais alguém"} paga junto.`);
- if(r.def===3)sub.push("O migué não colou.");
- /*18*/if(r.m==="gole"){const g=((r.x2?2:1)+(r.uni?1:0))*(r.def===3?2:1);if(r.uni)sub.push("Todo mundo votou igual: um gole a mais.");sub.push("Vale água ou refri.");return[`${many?"Cada um bebe":"Bebe"} ${g} ${g>1?"goles":"gole"}.`,sub.join(" ")]}/*fim18*/
- if(r.uni)sub.push("Todo mundo votou igual. Até a própria pessoa, tadinha.");
+ /*18*/if(r.m==="gole"){const g=r.x2?2:1;sub.push("Água ou refri, zero álcool.");return[`${many?"Cada um bebe":"Bebe"} ${g} ${g>1?"goles":"gole"}.`,sub.join(" ")]}/*fim18*/
  if(r.m==="prenda")return[r.pr.map(i=>esc(PRENDAS[i])).join("<hr>"),sub.join(" ")];
- return[r.def===3?"Mais 1 ponto, pela cara de pau.":"Sem castigo, só a vergonha na cara mesmo.",sub.join(" ")];
+ return["Sem castigo, só a vergonha na cara mesmo.",sub.join(" ")];
 }
 /* volta o veredito: devolve os pontos e reabre a escolha */
 function corrige(){
@@ -657,15 +648,15 @@ function countdown(){
  ["3","2","1",TX("Já!")].forEach((s,k)=>timers.push(setTimeout(()=>{cd.style.setProperty("--cc",["#2560f0","#7a3df0","#ff8a1f","#ff2e6e"][k]);cd.innerHTML=`<b style="${k>2?"font-size:min(30vw,30vh)":""}">${s}</b>${hand}`;buzz(k>2?150:40);tone(k>2?"go":"tick")},k*650)));
  timers.push(setTimeout(()=>{cd.hidden=true;$(".m-card")?.classList.add("vai")},2750));
 }
-/* relógio da defesa e das prendas com tempo */
+/* relógio das prendas com tempo */
 function pararel(){if(ck)clearInterval(ck.iv);ck=null}
 function relogio(k,s){pararel();ck={k,s,t0:performance.now(),n:s,iv:setInterval(bate,200)}}
 const falta=()=>Math.max(0,ck.s-(performance.now()-ck.t0)/1000);
 function bate(){
  if(!ck)return;const r=falta(),n=Math.ceil(r);
  if(n!==ck.n){ck.n=n;if(n>0&&n<4)tone("tick")}
- const b=$(`[data-ck="${ck.k}"]`);if(b){b.querySelector("span").textContent=ck.k==="def"?`${TX("Enrolando…")} ${n}`:`Tempo: ${n}`;b.querySelector("i").style.transform=`scaleX(${r/ck.s})`}
- if(r<=0){const k=ck.k;tone("stamp");buzz(300);pararel();if(k==="def"&&S.res)S.res.def=1;else toast("Acabou o tempo!");render()}
+ const b=$(`[data-ck="${ck.k}"]`);if(b){b.querySelector("span").textContent=`Tempo: ${n}`;b.querySelector("i").style.transform=`scaleX(${r/ck.s})`}
+ if(r<=0){tone("stamp");buzz(300);pararel();toast("Acabou o tempo!");render()}
 }
 /* tira da roda quem saiu sem quebrar a partida */
 function saneia(){
@@ -691,7 +682,7 @@ const quemVota=()=>S.pl.find(p=>!S.votes.some(v=>v[0]===p.id));
 /* ---------- telas ---------- */
 const pr=b=>`aria-pressed="${!!b}"`;
 const seg=(a,cur,its)=>`<div class="seg">${its.map(i=>`<button data-a="${a}" data-v="${i[0]}" ${pr(String(cur)===String(i[0]))}>${i[1]}${i[2]?`<small>${i[2]}</small>`:""}</button>`).join("")}</div>`;
-const modo=()=>`<div class="modo" role="group" aria-label="Como a roda vota">${[["secreta","Secreto","na moita, passa o celular"],["aberta","Apontando","dedo na cara, sem dó"]].map(m=>`<button data-a="vote" data-v="${m[0]}" ${pr(S.vote===m[0])}>${ICO[m[0]]}<span><b>${TX(m[1])}</b><small>${m[2]}</small></span></button>`).join("")}</div>`;
+const modo=()=>`<div class="modo" role="group" aria-label="Como a roda vota nesta carta">${[["secreta","Secreto"],["aberta","Apontando"]].map(m=>`<button data-a="vote" data-v="${m[0]}" ${pr(S.vote===m[0])}>${ICO[m[0]]}<b>${TX(m[1])}</b></button>`).join("")}</div>`;
 const pede=()=>S.cur?`Quem é mais capaz de`:"";
 const mini=()=>`<div class="mini k-${catOf()}"><small>${S.esp?ESPN[S.esp.t]+". ":""}${pede()}</small>${esc(text(S.cur))}?</div>`;
 const ultimo=()=>S.meta&&S.j+(S.done?0:1)>=S.meta;
@@ -708,12 +699,10 @@ home(){
  return `<section class="wall">${TITULO}<p class="lead">${n?TX("Toca na cara pra dar um trato no visual."):TX("Sai a carta, a galera aponta o vacilão. Levou mais dedo, paga.")}</p>
  <div class="line ${n?"":"ghosts"}">${n?S.pl.map(p=>`<div class="sus"><button data-a="edita" data-v="${p.id}" aria-label="Editar ${esc(p.n)}">${face(p.l)}<span class="tag" data-n="${esc(p.n)}">${esc(p.n)}</span><i class="lap">${ICO.lapis}</i></button></div>`).join(""):[0,1,2].map(i=>`<div class="sus">${face({s:2,k:0,h:[0,2,4][i],a:0,c:7,d:i%2})}<span class="tag">?</span></div>`).join("")}</div></section>
  <section class="ctl"><form id="addf"><button type="button" class="novo" data-a="edita" data-v="0" aria-label="Montar a cara do próximo suspeito">${face(S.nv)}<i class="lap">${ICO.lapis}</i></button><input id="pname" placeholder="${TX("Nome do suspeito")}" maxlength="14" autocomplete="off" enterkeyhint="done" aria-label="Nome do suspeito"><button class="ok">${TX("Fichar")}</button></form>
- ${modo()}
  <div class="sec"><button data-a="regras">${TX("Regras da noite")}<small>${S.meta||"Sem limite de"} casos, ${(MODES.find(m=>m[0]===S.mode)||MODES[0])[1].toLowerCase()}</small></button>${S.on?bt("zero",TX("Começar")+`<small>${TX("outro do zero")}</small>`):S.ult?bt("ultima",TX("Ver o último")+`<small>${TX("estrago")}</small>`):""}</div>
  <button class="go" data-a="start" ${ok?"":"disabled"}>${n<3?`${TX(n===2?"Falta":"Faltam")} ${3-n} ${TX(n===2?"vítima":"vítimas")}`:!total()?TX("Liga alguma carta nas regras"):S.on?TX("Voltar pra treta"):TX("Bora começar")}</button>
- <p class="leg">${n>7&&S.vote==="secreta"?`Com ${n} pessoas, Apontando anda bem mais rápido.`:aviso}</p></section>`},
+ <p class="leg">${aviso}</p></section>`},
 regras(){return `<div class="col"><h2 style="font-size:30px;margin:0">${TX("Regras da noite")}</h2><div class="scr">
- <div><h2>${TX("Votação")}</h2>${modo()}</div>
  <div><h2>${TX("Duração")}</h2>${seg("meta",S.meta,[[15,"15","rápido"],[30,"30","médio"],[50,"50","longo"],[0,"∞","sem fim"]])}</div>
  <div><h2>${TX("Castigo do vacilão")}</h2>${seg("mode",S.mode,MODES)}</div>
  <div><h2>${TX("Cartas")}</h2><div class="cats">${CATS.map(c=>`<button class="k-${c[0]}" data-a="cat" data-v="${c[0]}" ${pr(S.cats[c[0]])}>${c[1]}<small>${CARDS[c[0]].length} cartas, ${c[2]}</small>${ART[c[0]].replace('class="art" ',"")}</button>`).join("")}</div>${total()?"":`<p class="hint" style="margin-top:8px">Liga pelo menos uma categoria.</p>`}</div>
@@ -726,23 +715,22 @@ card(){
  const L=S.esp?.t==="lei",c=L?"lei":catOf(),i=L?S.esp.x:+S.cur.split(":")[1],E=S.esp&&!L?S.esp:null,ab=S.vote==="aberta";
  const carta=`<div class="deck"><article class="card ${fresh?"new":""}"><div class="face front k-${c}"><div class="kind">${L?TX("Lei da roda"):CATN[c]}</div>${E?`<div class="esp"><b>${ESPN[E.t]}</b><span>${ESPT(E.t)}</span></div>`:""}${E?.ids&&!ab?`<div class="vs">${sus(P(E.ids[0]),"b")}ou${sus(P(E.ids[1]),"b")}</div>`:""}<p class="ask">${L?"A partir de agora:":"Quem é mais capaz de"}</p><div class="qb"><p class="q">${esc(L?LEIS[S.esp.x]:text(S.cur)+"?")}</p>${L?`<p class="obs">Quebrou, ganha 1 ponto${S.mode==="zoeira"?"":" e paga na hora"}. É só tocar em “Quebrou!”. Vale até sair outra lei.</p>`:""}${arte(c,i)}</div></div><div class="face back ${S.esp?"sp":""}">${S.esp?`<b>${ESPN[S.esp.t]}</b>`:hand}</div></article></div>`;
  if(L)return quadro("lei m-card",carta,"",`<button class="go" data-a="lei">${TX("Tá valendo")}</button>${bt("semlei",TX("Lei chata, tira"),'class="txt"')}`);
- if(!ab)return quadro("card",carta,"",`<button class="go" data-a="vote1">${TX("Votar na moita")}</button>${duplo([bt("skip",TX("Pular carta")),bt("vote",TX("Só apontar"),'data-v="aberta"')])}`);
- return quadro("card",carta,`<p class="tit">${S.multi?TX("Marca todo mundo que empatou"):TX("Toca em quem levou mais dedo")}</p>${rostos(opts(),"pk",E?.ids?"b":"n")}`,
+ if(!ab)return quadro("card",modo()+carta,"",`<button class="go" data-a="vote1">${TX("Votar na moita")}</button>${bt("skip",TX("Pular carta"))}`);
+ return quadro("card",modo()+carta,`<p class="tit">${S.multi?TX("Marca todo mundo que empatou"):TX("Toca em quem levou mais dedo")}</p>${rostos(opts(),"pk",E?.ids?"b":"n")}`,
   S.multi?`<button class="go" data-a="pkok" ${S.pick.length?"":"disabled"}>${S.pick.length>1?`${TX("Condenar")} ${S.pick.length}`:S.pick.length?TX("Condenar"):TX("Marca quem empatou")}</button>${bt("multi",TX("Empatou nada, volta"),'class="txt"')}`
   :duplo([bt("multi",TX("Empatou")),bt("cont","3, 2, 1"),bt("skip",TX("Pular"))]))},
 pass(){const p=quemVota(),a=S.votes[S.votes.length-1];return quadro("pass",`<div class="wall pass"><p>${S.votes.length?TX("Tá guardado. "):""}${TX("Passa o celular pra")}</p>${sus(p)}<div class="dots" aria-label="${S.votes.length} de ${S.pl.length} votaram">${S.pl.map((_,i)=>`<i class="${i<S.votes.length?"s":""}"></i>`).join("")}</div></div>`,"",
- `<button class="go enche" data-a="me"><i></i><span>${TX("Sou eu, bora votar")}</span></button>${a&&P(a[0])?bt("undo",`${esc(P(a[0]).n)} ${TX("vacilou? Vota de novo")}`,'class="txt"'):`<p class="hint" style="text-align:center;padding:10px">${TX("Voto anônimo. Tira o olho, curioso.")}</p>`}`)},
+ `<button class="go enche" data-a="me"><i></i><span>${TX("Sou eu, bora votar")}</span></button>${a&&P(a[0])?bt("undo",`${esc(P(a[0]).n)} ${TX("vacilou? Vota de novo")}`,'class="txt"'):`<p class="hint" style="text-align:center">${TX("Voto anônimo. Tira o olho, curioso.")}</p>${bt("volta",TX("Voltar pra carta"),'class="txt"')}`}`)},
 vote(){const me=quemVota();return quadro("vote",mini(),`<h2 class="tit">${esc(me.n)}${TX(", entrega logo, quem é?")}</h2>${rostos(opts(),"v","n",me)}`,bt("naoeu",`${TX("Não sou")} ${esc(me.n)}${TX(", volta")}`,'class="txt"'))},
 tie(){const a=S.tie.map(P);return quadro("tie",`${mini()}<div class="pena">${TX("Deu empate, que fase!")}<small>Agora é na cara dura: no 3, todo mundo aponta só entre ${a.length>2?"eles":"os dois"}. Toca em quem levou.</small></div>`,rostos(a,"dt","s"),duplo([bt("dsort",TX("Joga na roleta")),bt("dtodos",TX("Todos pagam")),bt("cont","3, 2, 1")]))},
-res(){const r=S.res,W=r.win.map(P).filter(Boolean),n=W.length,ok=r.def===2;
+res(){const r=S.res,W=r.win.map(P).filter(Boolean),n=W.length;
  if(spin)return quadro("pass",`<div class="wall pass" data-skip="1"><p>${TX("E quem vacilou foi…")}</p><div id="stage" style="width:100%;display:grid;place-items:center"></div></div>`,"",`<p class="hint" style="text-align:center;padding:10px">Toca pra ver logo.</p>`);
- const w=n<2?`min(62%,${innerHeight>760&&innerHeight>innerWidth?30:25}vh,420px)`:n<3?"min(42%,21vh,300px)":n<5?`min(${n<4?31:23}%,17vh,190px)`:n<7?"min(30%,12.5vh,150px)":n<13?"min(18%,8vh,120px)":"min(18%,6vh,110px)",[txt,sub]=castigo(r),seg=r.m==="prenda"&&r.def<2&&+(r.pr.map(i=>PRENDAS[i].match(/(\d+) segundos/)?.[1]).find(Boolean)||0);
- const del=S.esp?.t==="delacao"&&r.v&&r.junto==null&&!ok&&S.pl.length>n;
- return quadro("res",`<section class="wall res ${ok?"solta":""}" style="--w:${w}" aria-live="polite">${n>1?`<span class="stamp cima">${ok?TX("Escaparam"):TX("Cúmplices")}</span>`:`<p class="lab">${ok?TX("Escapou por pouco:"):TX("Deu ruim pra:")}</p>`}<div class="line ${n>1?"var":"uma"}">${W.map(p=>sus(p,ok?"r":"p")).join("")}</div>${n<2?`<span class="stamp">${ok?TX("Escapou"):r.def===3?TX("Piorou"):TX("Vacilou")}</span>`:""}<div class="grade ${n>1?"tras":""}"></div></section>`,
+ const w=n<2?`min(62%,${innerHeight>760&&innerHeight>innerWidth?30:25}vh,420px)`:n<3?"min(42%,21vh,300px)":n<5?`min(${n<4?31:23}%,17vh,190px)`:n<7?"min(30%,12.5vh,150px)":n<13?"min(18%,8vh,120px)":"min(18%,6vh,110px)",[txt,sub]=castigo(r),seg=r.m==="prenda"&&+(r.pr.map(i=>PRENDAS[i].match(/(\d+) segundos/)?.[1]).find(Boolean)||0);
+ const del=S.esp?.t==="delacao"&&r.v&&r.junto==null&&S.pl.length>n;
+ return quadro("res",`<section class="wall res" style="--w:${w}" aria-live="polite">${n>1?`<span class="stamp cima">${TX("Cúmplices")}</span>`:`<p class="lab">${TX("Deu ruim pra:")}</p>`}<div class="line ${n>1?"var":"uma"}">${W.map(p=>sus(p,"p")).join("")}</div>${n<2?`<span class="stamp">${TX("Vacilou")}</span>`:""}<div class="grade ${n>1?"tras":""}"></div></section>`,
  `<div class="pena">${txt}${sub?`<small>${esc(sub)}</small>`:""}</div>
- ${r.def===1?`<div class="colou"><b>${TX("E aí, o migué colou?")}</b>${duplo([bt("colou",TX("Colou, solta")),bt("nao",TX("Colou nada, dobra!"))])}</div>`
- :duplo([r.v&&!r.def?`<button class="rel" data-ck="def" data-a="def"><i></i><span>${ck?.k==="def"?TX("Enrolando…"):TX("Dar um migué")}</span></button>`:"",seg?`<button class="rel" data-ck="pr" data-a="tempo" data-v="${seg}"><i></i><span>${TX("Contar")} ${seg}&nbsp;s</span></button>`:"",r.m==="prenda"&&!r.tr&&!r.def?bt("troca",TX("Trocar prenda")):"",r.v?bt("corrige",TX("Corrigir")):""])}
- ${mini()}${r.n.length?bars(r.n.map(([i,v])=>[P(i),v]).filter(x=>x[0])):""}`,
+ ${duplo([seg?`<button class="rel" data-ck="pr" data-a="tempo" data-v="${seg}"><i></i><span>${TX("Contar")} ${seg}&nbsp;s</span></button>`:"",r.m==="prenda"&&!r.tr?bt("troca",TX("Trocar prenda")):"",r.v?bt("corrige",TX("Corrigir")):""])}
+ ${mini()}`,
  del?`<button class="go am" data-a="delata">${TX("Quem vai junto?")}</button>`:`<button class="go" data-a="next">${S.meta&&S.j>=S.meta?TX("Ver o estrago final"):TX("Próxima treta")}</button>`)},
 fim(){
  const X=S.ult&&!S.on?S.ult:{pl:S.pl,st:S.st,j:S.j,hist:S.hist},F=final(X),W=F.W;
@@ -756,13 +744,11 @@ const efeitos=()=>`<div class="seg"><button data-a="fx" data-v="snd" ${pr(S.snd)
 const LIMPOS=["Ficha limpa","Álibi perfeito","Silêncio suspeito","Cara de paisagem","Testemunha protegida","Passou batido","Advogado caro","Anjo de fachada","Sumiu da cena","Limpou as digitais","Nunca te vi","Escondendo o jogo","Comprou o júri","Bico calado","Invisível no rolê","Só observa"];
 const MEIO=["Cúmplice de plantão","Pé de chinelo do crime","Passagem pela polícia","Conhece o delegado","Liberdade provisória","Deixou pista","Sempre por perto","Nome na lista","Tornozeleira no pé","Reincidente de leve","Figura carimbada","Cliente da delegacia","Álibi furado","Tava lá na hora","Cara de encrenca","Já foi avisado"];
 function final(X){
- const s=id=>X.st[id]||{pts:0,self:0,faro:0,cat:{}},H=X.hist||[],r=X.pl.map(p=>[p,s(p.id).pts||0]).sort((a,b)=>b[1]-a[1]),m=r[0]?.[1]||0,W=m>0?r.filter(x=>x[1]===m).map(x=>x[0]):[],A=[];
+ const s=id=>X.st[id]||{pts:0,cat:{}},H=X.hist||[],r=X.pl.map(p=>[p,s(p.id).pts||0]).sort((a,b)=>b[1]-a[1]),m=r[0]?.[1]||0,W=m>0?r.filter(x=>x[1]===m).map(x=>x[0]):[],A=[];
  const seq=id=>{let a=0,b=0;for(const h of H){a=h.w.includes(id)?a+1:0;b=Math.max(a,b)}return b},meio=H.length>>1,metade=id=>H.reduce((a,h,i)=>a+(h.w.includes(id)?i<meio?-1:1:0),0);
  let left=r.map(x=>x[0]).filter(p=>!W.includes(p));
  for(const[t,f,d,min]of[
   ["Dívida com a lei",p=>s(p).lei,n=>`Quebrou a lei da roda ${vz(n)}.`],
-  ["Lábia profissional",p=>s(p).abs,n=>`Deu um migué e escapou ${vz(n)}.`],
-  ["Cara de pau",p=>s(p).dup,n=>`Migué que só piorou: ${vz(n)}.`],
   ["X-9 de carteirinha",p=>s(p).del,n=>`Entregou alguém ${vz(n)}.`],
   ["Caiu de gaiato",p=>s(p).jun,n=>`Foi junto na delação ${vz(n)}.`],
   ["Cadeira cativa",seq,n=>`Levou ${n} vezes seguidas.`,2],
@@ -775,9 +761,6 @@ function final(X){
   ["Majestade do mico",p=>s(p).cat.constr,n=>`Passou vergonha de verdade ${vz(n)}.`],
   /*18*/["Perigo na pista",p=>s(p).cat.picante,n=>`Caiu no picante ${vz(n)}.`],/*fim18*/
   ["Caso perdido",p=>s(p).cat.leve,n=>`Vacilo leve, mas ${vz(n)}.`],
-  ["Assumiu o BO",p=>s(p).self,n=>`Votou em si ${vz(n)}.`],
-  ["Faro de detetive",p=>s(p).faro,n=>`Votou com a maioria ${vz(n)}.`,2],
-  ["Alvo fácil",p=>s(p).dedo,n=>`Levou ${n} dedos na cara.`,3],
   ["Estreia no crime",p=>H[0]?.w.includes(p)?1:0,()=>"Abriu os trabalhos da noite."],
   ["Fechou a noite",p=>H.length>1&&H[H.length-1].w.includes(p)?1:0,()=>"Levou no apagar das luzes."],
   ["Carreira solo",p=>s(p).emp?0:s(p).pts,n=>`${pts(n)}, sem dividir a culpa.`,2]]){
@@ -796,7 +779,7 @@ editor(){const{l,id,n,aba}=sh,op=CORES[aba];return`<div class="pv"><div class="w
  <div class="abas">${PARTES.map(([k,t])=>`<button data-a="aba" data-v="${k}" ${pr(k===aba)}>${TX(t)}</button>`).join("")}</div>
  <div class="ops">${QTD[aba].map((i,k)=>`<button ${op?`class="cor" style="--v:${op[i]}"`:""} data-a="parte" data-v="${i}" aria-label="${PARTES.find(p=>p[0]===aba)[1]} ${k+1}" ${pr(l[aba]===i)}>${op?l[aba]===i?`<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 13l5 5L20 6" fill="none" stroke="#1b0714" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/><path d="M4 13l5 5L20 6" fill="none" stroke="#fff" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/></svg>`:"":face({...l,[aba]:i})}</button>`).join("")}</div>
  <div class="duo bt">${bt("fecha",TX("Cancelar"))}<button class="go" style="margin:0;min-height:50px;flex:1.5" data-a="salva">${id?TX("Pronto"):TX("Fichar")}</button></div>`},
-menu(){return`<h2>${caso()}</h2>${modo()}${efeitos()}<div class="bl">${bt("home",TX("Mudar a galera"))}${bt("regras",TX("Regras da noite"))}${bt("rank",TX("Placar"),spin?"disabled":"")}${bt("encerra",TX("Acabar com a palhaçada"))}</div><button class="go" data-a="fecha">${TX("Continuar")}</button>`},
+menu(){return`<h2>${caso()}</h2>${efeitos()}<div class="bl">${bt("home",TX("Mudar a galera"))}${bt("regras",TX("Regras da noite"))}${bt("rank",TX("Placar"),spin?"disabled":"")}${bt("encerra",TX("Acabar com a palhaçada"))}</div><button class="go" data-a="fecha">${TX("Continuar")}</button>`},
 placar(){return`<h2>${TX("Placar")}</h2><p class="hint">Levou, 1 ponto. Pena dobrada, 2. Quebrou a lei, mais 1.</p>${bars(rows())}<button class="go" data-a="fecha">${TX("Voltar")}</button>`},
 conf(){return`<h2>${sh.ti}</h2><p>${sh.tx}</p><button class="go am" data-a="fecha">${sh.no}</button>${bt("sim",sh.ok)}`},
 lei(){return escolhe(TX("Quem foi o fora da lei?"),LEIS[S.lei],"leiq",[],bt("fecha",TX("Ninguém, viajei")))},
@@ -929,7 +912,7 @@ function mede(){
  if(f&&c){
   const pb=f.parentElement,pa=c.querySelector(".pa"),card=c.classList.contains("m-card"),cs=getComputedStyle(c),deitado=cs.display==="grid",g=parseFloat(getComputedStyle(f).columnGap)||7,n=f.children.length,tab=innerWidth>=700&&innerHeight>=600;
   const tit=[...pb.children].filter(e=>e!==f).reduce((a,e)=>a+e.offsetHeight+8,0);
-  let H=card&&!deitado?(c.clientHeight-c.querySelector(".hd").offsetHeight-c.querySelector(".ft").offsetHeight-60)*(n>8?.54:n>4?.5:.42)-tit:pb.clientHeight-tit;
+  let H=card&&!deitado?(c.clientHeight-c.querySelector(".hd").offsetHeight-c.querySelector(".ft").offsetHeight-(c.querySelector(".modo")?.offsetHeight||0)-60)*(n>8?.54:n>4?.5:.42)-tit:pb.clientHeight-tit;
   const L=pb.clientWidth,nh=tab?32:24;let best=null;
   for(let k=1;k<=n;k++){const r=Math.ceil(n/k),w=Math.min((L-(k-1)*g)/k,tab?210:170),h=(H-(r-1)*g)/r,z=Math.min(w,(h-nh)/1.06);if(best&&w<(L<300?44:47))break;if(!best||z>best.z-.5)best={z,k,w:Math.min(w,Math.max(z*1.55,tab?100:58)),h:Math.min(h,z*1.06+nh)}}
   f.style.paddingInline=Math.max(0,Math.floor((L-best.k*Math.floor(best.w)-(best.k-1)*g)/2)-1)+"px";f.style.setProperty("--cw",Math.floor(best.w)+"px");f.style.setProperty("--ch",Math.floor(Math.max(44,best.h))+"px");
@@ -998,10 +981,7 @@ const act={
  pronto:()=>{if(S.de==="jogo"&&S.on)retoma();else ir("home")},
  meta:v=>{S.meta=+v;if(S.on&&S.meta&&S.j>=S.meta)toast(`Já foram ${S.j} casos: a festa acaba no próximo`,0,0,4000)},
  mode:v=>{S.mode=v;if(S.lei!=null&&!leiVale(S.lei))S.lei=null},
- vote:v=>{
-  if(v===S.vote)return;const meio=S.on&&!S.done&&(S.votes.length||S.tie),antes=meio&&JSON.stringify(S);S.vote=v;S.pick=[];S.multi=false;buzz(15);
-  if(!S.done){S.votes=[];S.tie=null;if(["pass","vote","tie","card"].includes(S.scr)){ir("card");sh=null}}
-  if(meio)toast("Votos dessa rodada foram pro lixo","Desfazer",()=>{S=JSON.parse(antes)});else if(jogando()&&S.scr==="card")toast(v==="aberta"?"Agora é dedo na cara":"Agora é na moita")},
+ vote:v=>{if(v===S.vote)return;S.vote=v;S.votes=[];S.tie=null;S.pick=[];S.multi=false;buzz(15)},
  esps:v=>{S.esps=v==="1"},
  cat:v=>{S.cats[v]=!S.cats[v];redeck()},
  fx:v=>{S[v]=!S[v];if(v==="vib")buzz(60);else tone("tick")},
@@ -1018,6 +998,7 @@ const act={
  skip:()=>{const a=S.cur,e=JSON.stringify(S.esp),m=S.multi;S.votes=[];S.pick=[];S.multi=false;draw();const b=S.cur;fresh=true;fx.flip();
   toast(TX("Carta pulada"),"Desfazer",()=>{if(S.scr!=="card"||S.cur!==b)return;S.deck.push(b);S.used=S.used.filter(x=>x!==b);S.cur=a;S.esp=JSON.parse(e);S.multi=m;fresh=true},4000)},
  lei:()=>{S.lei=S.esp.x;next()},semlei:()=>next(),
+ volta:()=>{S.votes=[];S.tie=null;ir("card")},
  vote1:()=>{S.votes=[];S.tie=null;ir("pass")},cont:()=>{countdown();return false},
  me:()=>{ir("vote")},naoeu:()=>{ir("pass")},
  undo:()=>{S.votes.pop();ir("vote")},
@@ -1029,13 +1010,10 @@ const act={
  corrige:()=>corrige(),
  troca:()=>{const r=S.res;r.pr=r.pr.map(puxa);r.tr=1;if(ck?.k==="pr")pararel();buzz(20)},
  tempo:v=>{relogio("pr",+v)},
- def:()=>{if(ck?.k==="def"){pararel();S.res.def=1}else relogio("def",15)},
- colou:()=>{const r=S.res;r.def=2;r.win.forEach(i=>{soma(i,"pts",r.x2?-2:-1);soma(i,"abs")});if(r.junto)soma(r.junto,"pts",-1);const h=S.hist[S.hist.length-1];if(h)h.w=[];tone("go")},
- nao:()=>{const r=S.res;r.def=3;r.win.forEach(i=>{soma(i,"dup");if(r.m==="zoeira")soma(i,"pts")});if(r.m==="prenda")r.pr.push(puxa());tone("stamp");buzz([60,40,220])},
  delata:()=>{sh={t:"junto"}},
  leva:v=>{const r=S.res;r.junto=+v;sh=null;if(+v){soma(+v,"pts");soma(+v,"jun");r.win.forEach(i=>soma(i,"del"));tone("stamp");buzz(120);toast(`${P(+v).n} vai junto: mais 1 ponto`)}},
  quebra:()=>{sh={t:"lei"}},
- leiq:v=>{const id=+v;soma(id,"pts",1,true);soma(id,"lei",1,true);let txt="Passa vergonha na frente de todo mundo, agora.";/*18*/if(molhado())txt="Bebe 1 gole. Vale água ou refri.";/*fim18*/if(S.mode==="prenda")txt=esc(PRENDAS[puxa()]);sh={t:"multa",id,txt};tone("lei");buzz([60,40,60])},
+ leiq:v=>{const id=+v;soma(id,"pts",1,true);soma(id,"lei",1,true);let txt="Passa vergonha na frente de todo mundo, agora.";/*18*/if(molhado())txt="Bebe 1 gole de água ou refri.";/*fim18*/if(S.mode==="prenda")txt=esc(PRENDAS[puxa()]);sh={t:"multa",id,txt};tone("lei");buzz([60,40,60])},
  desmulta:()=>{soma(sh.id,"pts",-1,true);soma(sh.id,"lei",-1,true);sh=null}
 };
 function run(a,v){if(!act[a])return;if(a!=="manda")tiraToast();if(act[a](v)!==false)render()}

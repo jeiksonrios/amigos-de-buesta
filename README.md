@@ -1,7 +1,7 @@
 # Amigo de Buesta (antes Dedo-Duro)
 
 Jogo de festa em roda, com um aparelho só: sai a carta, a roda aponta quem é mais capaz daquilo, o mais votado paga.
-Versão 3 (19/12/2026), tema delegacia. Revisão de 53 erros aplicada. Publicada; o cache do site é o `dedo-duro-v7`.
+Versão 3 (19/12/2026), tema delegacia. Revisão de 53 erros aplicada. Publicada; o cache do site é o `dedo-duro-v8`.
 Site: https://jeiksonrios.github.io/dedo-duro/ · repositório `jeiksonrios/dedo-duro`.
 
 ## Arquivos
@@ -12,14 +12,14 @@ Site: https://jeiksonrios.github.io/dedo-duro/ · repositório `jeiksonrios/dedo
 ## O que tem
 - 3 a 16 pessoas. Tocar no rosto abre o editor: pele, cabelo, cor do cabelo, barba, óculos, detalhe, roupa, cor da roupa, nome e sorteio. São 30 cabelos, 13 barbas e 17 cores de roupa.
 - Bonecos vivos: olham uns para os outros com desconfiança, disfarçam quando são encarados, fazem careta e reagem ao veredito. A expressão não é escolhida, o jogo troca sozinho (27 caras).
-- Votação escolhida na tela inicial e guardada para a próxima vez:
-  - **Secreto**: passa o aparelho; a vez abre sozinha em 3 s, então é um toque por pessoa. Empate vai para o desempate (todo mundo aponta, roleta ou pagam todos).
+- Votação escolhida em cima de cada carta; a carta seguinte continua no modo da última. Não aparece no início, nas regras nem no menu:
+  - **Secreto**: passa o aparelho; a vez abre sozinha em 3 s, então é um toque por pessoa. Empate vai para o desempate (todo mundo aponta, roleta ou pagam todos). O resultado mostra só quem levou: nenhum voto aparece, nem nos títulos do final. Antes do primeiro voto dá para voltar à carta.
   - **Apontando**: os rostos ficam na tela da carta; um toque em quem levou já dá o veredito. Tem "Empatou" e contagem 3, 2, 1 opcional.
-- Veredito com Corrigir, Se defender (15 s; colou, perde castigo e ponto; não colou, castigo em dobro), Trocar prenda (1 vez) e cronômetro nas prendas com tempo.
-- 255 cartas em 4 categorias, mais as escritas pela roda; 60 prendas e 20 leis. Prenda não repete até o baralho acabar.
-- Castigo: gole, prenda ou só zoeira.
+- Veredito com Corrigir. Sem defesa ("migué"), por decisão do Jeikson.
+- 255 cartas em 4 categorias, mais as escritas pela roda, e 20 leis.
+- Castigo: gole de água ou refri (zero álcool) ou só zoeira. A prenda (60, com troca e cronômetro) continua no código só para a versão de vender, que não tem gole.
 - Casos especiais a cada 4 a 6 cartas: pena dobrada, acareação, delação premiada (escolhe quem vai junto), lei da roda (botão "Quebrou!" soma 1 ponto).
-- Partida de 15, 30, 50 cartas ou sem fim; Menu por cima da partida com votação, som, regras, placar e Encerrar.
+- Partida de 15, 30, 50 cartas ou sem fim; Menu por cima da partida com som, regras, placar e Encerrar.
 - Final com cartaz de procurado, um título por pessoa sem repetir, e "Mandar no grupo" (imagem do cartaz).
 - Tudo salvo no aparelho, até no meio da votação. Abre o que a versão 2 salvou.
 
@@ -27,7 +27,7 @@ Site: https://jeiksonrios.github.io/dedo-duro/ · repositório `jeiksonrios/dedo
 - Trechos só da versão adulta ficam entre `/*18*/` e `/*fim18*/`. O `montar.js` da versão limpa (`..\Dedo-Duro-Marca`) apaga esses trechos.
 - `CARAS` tem as expressões, `feicao()` desenha só olho, boca e extras, `muda()` troca a cara de um boneco na tela e `vive()` decide quem olha para quem. É só desenho: não lê voto nem placar. Com "reduzir movimento" ligado no aparelho, fica parado.
 - Nome (19/12/2026): Amigo de Buesta só aqui. Pasta, repositório, endereço e dados salvos continuam `dedo-duro` para não quebrar quem já instalou; a versão de vender segue Dedo-Duro.
-- Tom dos textos: português do Brasil, gíria leve e engraçada, sem termo formal. Portunhol só nas palavras que o Jeikson escolheu: Se fodió, Empató esta buesta, Que fueda, Comienzar, Vueltar, Cabuelo, Ruepa, Pruento, Placuar, Secrueto. O resto em português; palavra nova só com OK dele.
+- Tom dos textos: português do Brasil, gíria leve e engraçada, sem termo formal. Portunhol só nas palavras que o Jeikson escolheu: Se fodió, Empató esta buesta, Que fueda (sem uso desde que o migué saiu), Comienzar, Vueltar, Cabuelo, Ruepa, Pruento, Placuar, Secrueto. O resto em português; palavra nova só com OK dele.
 - `TX("texto")` troca o português limpo pela versão debochada, que fica na lista `ES`, entre as marcas 18. A versão de vender perde a lista e mostra o português limpo.
 - `mede()` calcula o tamanho dos rostos, dos nomes e da letra da carta em cada tela.
 - Os pontos de cada caso passam por `soma()`, que registra no `log`; é isso que o Corrigir desfaz.
